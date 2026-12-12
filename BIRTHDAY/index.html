@@ -3,32 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Google Search se hide rakhne ke liye -->
   <meta name="robots" content="noindex, nofollow" />
-  <title>Happy Birthday Malkin Ji ❤️</title>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <title>Happy Birthday [YAHAN USKA NAAM LIKHO] 🎀</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg-dark: #140812;
-      --bg-card: rgba(255, 255, 255, 0.06);
-      --border: rgba(255, 182, 193, 0.18);
-      --accent: #ff4d79;
-      --accent-soft: #ff9eb5;
-      --gold: #ffd166;
-      --text: #fff5f8;
-      --muted: #d8b4c4;
+      --pink-bg-1: #ffe3ee;
+      --pink-bg-2: #ffc2dc;
+      --pink-main: #ff4d8d;
+      --pink-dark: #d81b60;
+      --pink-soft: #fff5f8;
+      --text-dark: #5c2139;
+      --text-muted: #8f4f68;
+      --card-bg: rgba(255, 255, 255, 0.88);
     }
 
-    html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'Poppins', sans-serif;
-      background: radial-gradient(circle at top, #2c0e24, #140812 60%, #0b040a);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #fff0f6 0%, #ffd6e7 50%, #ffe8f0 100%);
+      color: var(--text-dark);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
     }
 
     #confetti-canvas {
@@ -40,414 +41,451 @@
       z-index: 999;
     }
 
-    /* Stars Background */
-    .stars {
+    /* Floating Cute Background Elements */
+    .bg-float {
       position: fixed;
       inset: 0;
       pointer-events: none;
+      overflow: hidden;
       z-index: 0;
     }
-    .star {
+    .floater {
       position: absolute;
-      width: 3px;
-      height: 3px;
-      background: #fff;
-      border-radius: 50%;
-      opacity: 0.4;
-      animation: twinkle 3s infinite ease-in-out;
+      bottom: -50px;
+      opacity: 0.5;
+      animation: floatUp linear infinite;
     }
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.2; transform: scale(1); }
-      50% { opacity: 0.9; transform: scale(1.5); }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.6; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
     }
 
-    /* Password Lock Screen */
-    #intro-screen {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at center, #3b0d29, #12050e);
+    /* Main App Frame (Computer = Wide Card, Mobile = Full Screen App) */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: min(820px, 94vw);
+      height: min(670px, 92dvh);
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 2.5px solid #fff;
+      border-radius: 30px;
+      box-shadow: 0 20px 55px rgba(255, 77, 141, 0.22);
       display: flex;
       flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Bar + Progress */
+    .top-bar {
+      padding: 14px 20px 10px;
+      background: rgba(255, 240, 246, 0.8);
+      border-bottom: 1.5px solid rgba(255, 133, 179, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .page-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      background: #ffe0ec;
+      padding: 5px 12px;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #ffd1e3;
+      border-radius: 50px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 6%;
+      background: linear-gradient(90deg, #ff85b3, #ff4d8d);
+      border-radius: 50px;
+      transition: width 0.4s ease;
+    }
+    .music-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--pink-main);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 24px;
-      z-index: 1000;
-      transition: opacity 0.8s ease, visibility 0.8s ease;
+      box-shadow: 0 4px 12px rgba(255, 77, 141, 0.35);
+      flex-shrink: 0;
     }
-    #intro-screen.hide { opacity: 0; visibility: hidden; }
-    .gift-pulse {
-      font-size: 70px;
-      margin-bottom: 14px;
-      animation: pulse 1.6s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.12); }
-    }
-    #intro-screen h1 {
-      font-family: 'Dancing Script', cursive;
-      font-size: clamp(2.4rem, 7vw, 3.5rem);
-      color: var(--accent-soft);
-      margin-bottom: 10px;
-    }
-    #intro-screen p {
-      color: var(--muted);
-      max-width: 420px;
-      font-size: 0.95rem;
-      margin-bottom: 20px;
-    }
-    .pass-input {
-      padding: 12px 18px;
-      border-radius: 50px;
-      border: 1px solid rgba(255, 182, 193, 0.4);
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      font-size: 1rem;
-      text-align: center;
-      outline: none;
-      width: 250px;
-      margin-bottom: 10px;
-    }
-    .pass-input::placeholder { color: rgba(255, 255, 255, 0.55); }
-    #pass-error {
-      color: #ff6b8b;
-      font-size: 0.85rem;
-      min-height: 20px;
-      margin-bottom: 14px;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #ff4d79, #ff758f);
-      color: #fff;
-      border: none;
-      padding: 14px 32px;
-      border-radius: 50px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 10px 28px rgba(255, 77, 121, 0.4);
-      transition: transform 0.2s ease;
-    }
-    .btn-primary:hover { transform: scale(1.05); }
 
-    /* Layout */
-    .container {
+    /* Pages Viewport */
+    .pages-viewport {
+      flex: 1;
       position: relative;
-      z-index: 2;
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 40px 18px 90px;
+      overflow-y: auto;
+      padding: 24px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    section {
-      margin-bottom: 64px;
+    .page {
+      display: none;
+      width: 100%;
+      max-width: 660px;
       text-align: center;
+      animation: pagePop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      margin: auto;
+    }
+    .page.active { display: block; }
+
+    @keyframes pagePop {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .section-tag {
+    /* Typography */
+    .tag {
       display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 1.5px;
+      font-size: 0.76rem;
+      font-weight: 700;
       text-transform: uppercase;
-      color: var(--gold);
-      background: rgba(255, 209, 102, 0.12);
-      border: 1px solid rgba(255, 209, 102, 0.3);
+      letter-spacing: 1.2px;
+      color: var(--pink-dark);
+      background: #ffe0ec;
       padding: 5px 14px;
       border-radius: 50px;
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.7rem, 5vw, 2.3rem);
-      color: #fff;
       margin-bottom: 10px;
     }
-
-    .section-sub {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 26px;
-    }
-
-    /* Hero */
-    .hero-title {
+    .script-title {
       font-family: 'Dancing Script', cursive;
-      font-size: clamp(3rem, 9vw, 4.8rem);
-      background: linear-gradient(to right, #ff9eb5, #ffd166, #ff4d79);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
+      font-size: clamp(2.3rem, 7vw, 3.6rem);
+      color: var(--pink-main);
+      line-height: 1.15;
+      margin-bottom: 10px;
     }
-    .typewriter {
-      min-height: 28px;
-      color: var(--accent-soft);
+    h2 {
+      font-size: clamp(1.35rem, 4.5vw, 1.9rem);
+      color: var(--pink-dark);
+      margin-bottom: 10px;
+    }
+    .sub {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    /* Cute Milk & Mocha Style Animated Bears */
+    .bear-scene {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 6px auto 14px;
+      position: relative;
+    }
+    .bear-svg {
+      width: clamp(92px, 24vw, 128px);
+      height: auto;
+      filter: drop-shadow(0 8px 14px rgba(255, 77, 141, 0.22));
+      animation: bearBounce 1.8s infinite ease-in-out;
+    }
+    .bear-svg.delay { animation-delay: 0.35s; }
+    .bear-heart {
+      font-size: 1.9rem;
+      animation: heartBeat 1.1s infinite;
+    }
+    @keyframes bearBounce {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.28); }
+    }
+
+    /* Inputs & Buttons */
+    .pass-input {
+      padding: 13px 20px;
+      border-radius: 50px;
+      border: 2px solid #ffb3cf;
+      background: #fff;
+      color: var(--text-dark);
+      font-family: inherit;
       font-size: 1rem;
-      margin-bottom: 28px;
+      font-weight: 600;
+      text-align: center;
+      outline: none;
+      width: min(260px, 85%);
+      margin-bottom: 10px;
     }
-    .hero-photo {
-      width: 210px;
-      height: 210px;
-      margin: 0 auto 26px;
+    .pass-input:focus { border-color: var(--pink-main); box-shadow: 0 0 0 4px rgba(255, 77, 141, 0.15); }
+    #pass-error { color: #e11d48; font-size: 0.85rem; font-weight: 600; min-height: 20px; margin-bottom: 10px; }
+
+    .btn-pink {
+      background: linear-gradient(135deg, #ff5c93, #ff2e74);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 46, 116, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-pink:hover { transform: scale(1.05); }
+    .btn-pink:active { transform: scale(0.97); }
+
+    /* Hero Photo */
+    .hero-pic {
+      width: clamp(150px, 38vw, 190px);
+      height: clamp(150px, 38vw, 190px);
+      margin: 0 auto 14px;
       border-radius: 50%;
       padding: 5px;
-      background: linear-gradient(135deg, #ff4d79, #ffd166, #c77dff);
-      box-shadow: 0 0 40px rgba(255, 77, 121, 0.35);
+      background: linear-gradient(135deg, #ff4d8d, #ff9ec4, #ffd166);
+      box-shadow: 0 12px 28px rgba(255, 77, 141, 0.3);
     }
-    .hero-photo img {
+    .hero-pic img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       border-radius: 50%;
-      border: 4px solid #140812;
+      border: 4px solid #fff;
+    }
+    .typewriter {
+      min-height: 26px;
+      font-weight: 700;
+      color: var(--pink-dark);
+      font-size: 1rem;
+      margin-bottom: 8px;
     }
 
-    /* Live Counter */
+    /* Love Counter */
     .counter-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      max-width: 520px;
-      margin: 22px auto 0;
+      margin: 16px auto;
+      max-width: 500px;
     }
-    .counter-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 8px;
-      backdrop-filter: blur(8px);
-    }
-    .counter-num {
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--gold);
-    }
-    .counter-label {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    /* Polaroid Photo Gallery */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-    }
-    .polaroid {
+    .c-box {
       background: #fff;
-      color: #2b1220;
-      padding: 12px 12px 22px;
-      border-radius: 8px;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
-      transition: transform 0.3s ease;
+      border: 2px solid #ffc9de;
+      border-radius: 18px;
+      padding: 14px 6px;
+      box-shadow: 0 8px 18px rgba(255, 77, 141, 0.1);
     }
-    .polaroid:nth-child(odd) { transform: rotate(-1.8deg); }
-    .polaroid:nth-child(even) { transform: rotate(1.8deg); }
-    .polaroid:hover { transform: scale(1.04) rotate(0deg); z-index: 5; }
-    .polaroid img {
+    .c-num { font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: 700; color: var(--pink-main); }
+    .c-lbl { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+
+    /* Polaroid Photo Story Card (Pages 5 to 10) */
+    .photo-card {
+      background: #fff;
+      border: 2px solid #ffd1e3;
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(255, 77, 141, 0.14);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: center;
+      text-align: left;
+    }
+    .photo-card img {
       width: 100%;
-      height: 220px;
+      height: 270px;
       object-fit: cover;
-      border-radius: 4px;
-      margin-bottom: 10px;
-      background: #ffe4ec;
+      border-radius: 16px;
+      border: 3px solid #ffe0ec;
     }
-    .polaroid-caption {
+    .photo-card h3 {
       font-family: 'Dancing Script', cursive;
-      font-size: 1.35rem;
-      color: #b51749;
+      font-size: 2rem;
+      color: var(--pink-main);
+      margin-bottom: 8px;
     }
-    .polaroid-hint {
-      font-size: 0.72rem;
-      color: #888;
-      margin-top: 2px;
+    .photo-card p {
+      font-size: 0.94rem;
+      line-height: 1.7;
+      color: var(--text-dark);
     }
 
     /* Timeline */
     .timeline {
-      position: relative;
-      max-width: 650px;
-      margin: 0 auto;
       text-align: left;
-      border-left: 2px dashed rgba(255, 158, 181, 0.4);
-      padding-left: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
-    .t-item {
-      position: relative;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+    .t-card {
+      background: #fff;
+      border: 1.5px solid #ffc9de;
       border-radius: 16px;
-      padding: 18px 20px;
-      margin-bottom: 20px;
+      padding: 14px;
     }
-    .t-item::before {
-      content: "❤️";
-      position: absolute;
-      left: -36px;
-      top: 18px;
-      font-size: 1rem;
-      background: #140812;
-      padding: 2px;
-    }
-    .t-date {
-      font-size: 0.78rem;
-      color: var(--gold);
-      font-weight: 500;
-      margin-bottom: 4px;
-    }
-    .t-item h3 { font-size: 1.05rem; margin-bottom: 6px; color: #fff; }
-    .t-item p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+    .t-date { font-size: 0.75rem; font-weight: 700; color: var(--pink-main); margin-bottom: 3px; }
+    .t-card h4 { font-size: 0.98rem; color: var(--text-dark); margin-bottom: 4px; }
+    .t-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
 
-    /* Mini Quiz */
-    .quiz-box {
-      max-width: 600px;
-      margin: 0 auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px 20px;
-    }
-    .quiz-progress {
-      font-size: 0.82rem;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-    .quiz-q {
-      font-size: 1.15rem;
-      font-weight: 500;
-      margin-bottom: 18px;
-    }
-    .quiz-options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .quiz-opt {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #fff;
-      padding: 12px 16px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-size: 0.94rem;
+    /* Playful Quiz */
+    .quiz-card {
+      background: #fff;
+      border: 2px solid #ffc9de;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
       text-align: left;
-      transition: all 0.2s ease;
     }
-    .quiz-opt:hover { background: rgba(255, 77, 121, 0.25); border-color: var(--accent); }
-    .quiz-feedback {
-      margin-top: 16px;
-      padding: 12px;
+    .quiz-q { font-weight: 700; font-size: 1rem; color: var(--pink-dark); margin-bottom: 10px; }
+    .quiz-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .q-btn {
+      background: #fff0f6;
+      border: 1.5px solid #ffb3cf;
+      color: var(--text-dark);
+      padding: 8px 14px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .q-btn:hover, .q-btn.picked { background: var(--pink-main); color: #fff; border-color: var(--pink-main); }
+    .q-reply {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--pink-dark);
+      background: #ffe6f0;
+      padding: 9px 12px;
       border-radius: 12px;
-      background: rgba(255, 209, 102, 0.12);
-      color: var(--gold);
-      font-size: 0.9rem;
       display: none;
-    }
-    .quiz-next {
-      margin-top: 14px;
-      display: none;
-      padding: 10px 24px;
-      font-size: 0.9rem;
     }
 
     /* Open When Envelopes */
-    .envelope-grid {
+    .env-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
     }
-    .envelope {
-      background: linear-gradient(145deg, rgba(255, 77, 121, 0.18), rgba(255, 255, 255, 0.04));
-      border: 1px solid var(--border);
+    .env-card {
+      background: #fff;
+      border: 2px solid #ffc9de;
       border-radius: 18px;
-      padding: 22px 14px;
+      padding: 18px 14px;
       cursor: pointer;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.25s, border-color 0.25s;
     }
-    .envelope:hover { transform: translateY(-6px); border-color: var(--accent); }
-    .env-icon { font-size: 2.3rem; margin-bottom: 8px; display: block; }
-    .envelope h3 { font-size: 0.95rem; color: #fff; margin-bottom: 4px; }
-    .envelope span { font-size: 0.78rem; color: var(--accent-soft); }
+    .env-card:hover { transform: translateY(-4px); border-color: var(--pink-main); }
+    .env-card .ico { font-size: 2rem; display: block; margin-bottom: 6px; }
+    .env-card h4 { font-size: 0.96rem; color: var(--pink-dark); }
+    .env-card small { font-size: 0.78rem; color: var(--text-muted); }
 
-    /* Interactive Cake Candles */
-    .cake-stage {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 34px 20px;
+    /* Candle Cake (Mic + Manual Tap) */
+    .cake-wrap {
+      background: #fff;
+      border: 2px solid #ffc9de;
+      border-radius: 22px;
+      padding: 22px 16px;
     }
     .candles-row {
       display: flex;
       justify-content: center;
-      gap: 28px;
-      margin: 22px 0 10px;
+      gap: 30px;
+      margin: 18px 0 8px;
     }
-    .candle {
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      user-select: none;
-    }
-    .flame {
-      font-size: 2rem;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      animation: flicker 0.6s infinite alternate;
-    }
+    .candle { cursor: pointer; display: flex; flex-direction: column; align-items: center; user-select: none; }
+    .flame { font-size: 2.2rem; transition: all 0.35s; animation: flicker 0.55s infinite alternate; }
     @keyframes flicker {
-      from { transform: scale(1) rotate(-3deg); }
-      to { transform: scale(1.1) rotate(3deg); }
+      from { transform: scale(1) rotate(-4deg); }
+      to { transform: scale(1.14) rotate(4deg); }
     }
-    .candle.blown .flame {
-      opacity: 0;
-      transform: translateY(-10px) scale(0.2);
-      animation: none;
-    }
+    .candle.blown .flame { opacity: 0; transform: translateY(-14px) scale(0.2); animation: none; }
     .stick {
       width: 14px;
-      height: 52px;
+      height: 46px;
       border-radius: 6px;
-      background: repeating-linear-gradient(45deg, #ff4d79, #ff4d79 8px, #fff 8px, #fff 16px);
+      background: repeating-linear-gradient(45deg, #ff4d8d, #ff4d8d 7px, #fff 7px, #fff 14px);
+      border: 1px solid #ffb3cf;
     }
-    .cake-base {
+    .cake-body {
       width: 190px;
-      height: 68px;
-      margin: 0 auto 20px;
-      background: linear-gradient(to bottom, #ff9eb5 20%, #ff4d79 20%);
+      height: 62px;
+      margin: 0 auto 14px;
+      background: linear-gradient(to bottom, #ff9ec4 28%, #ff4d8d 28%);
       border-radius: 14px 14px 8px 8px;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 20px rgba(255, 77, 141, 0.25);
     }
 
-    #final-letter {
-      display: none;
-      margin-top: 26px;
-      padding: 24px;
-      background: rgba(255, 240, 245, 0.08);
-      border-left: 4px solid var(--accent);
-      border-radius: 14px;
+    /* Final Letter */
+    .letter-box {
+      background: #fff;
+      border: 2px solid #ffc9de;
+      border-left: 5px solid var(--pink-main);
+      border-radius: 18px;
+      padding: 20px;
       text-align: left;
-      line-height: 1.85;
-      animation: fadeUp 0.8s ease;
+      line-height: 1.75;
+      font-size: 0.94rem;
+      margin-bottom: 16px;
     }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .signature {
-      margin-top: 16px;
+    .sign {
       text-align: right;
       font-family: 'Dancing Script', cursive;
       font-size: 1.8rem;
-      color: var(--gold);
+      color: var(--pink-main);
+      margin-top: 10px;
     }
 
-    /* Popup Modal */
-    .modal-overlay {
+    /* Bottom Navigation Bar */
+    .nav-bar {
+      padding: 12px 20px;
+      background: rgba(255, 240, 246, 0.9);
+      border-top: 1.5px solid rgba(255, 133, 179, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-bar.hidden { display: none; }
+    .nav-btn {
+      background: #fff;
+      color: var(--pink-dark);
+      border: 2px solid #ffb3cf;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-btn.primary {
+      background: linear-gradient(135deg, #ff5c93, #ff2e74);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(255, 46, 116, 0.3);
+    }
+    .nav-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    /* Modal for Envelopes */
+    .modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(92, 33, 57, 0.65);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -455,375 +493,426 @@
       padding: 20px;
       z-index: 2000;
     }
-    .modal-overlay.show { display: flex; }
+    .modal.show { display: flex; }
     .modal-box {
-      background: #1f0d1b;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      max-width: 460px;
+      background: #fff;
+      border: 3px solid #ffb3cf;
+      border-radius: 24px;
+      max-width: 440px;
       width: 100%;
       padding: 24px;
       text-align: center;
       position: relative;
-      animation: fadeUp 0.3s ease;
+      animation: pagePop 0.3s ease;
     }
     .modal-close {
       position: absolute;
-      top: 12px;
+      top: 10px;
       right: 14px;
       background: none;
       border: none;
-      color: var(--muted);
-      font-size: 1.5rem;
+      font-size: 1.7rem;
+      color: var(--pink-main);
       cursor: pointer;
     }
-    .modal-img {
-      width: 100%;
-      max-height: 280px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      display: none;
-    }
-    .modal-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.35rem;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-    .modal-text {
-      font-size: 0.94rem;
-      line-height: 1.7;
-      color: #fce7ef;
-    }
 
-    /* Music Button */
-    .music-btn {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 500;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: rgba(255, 77, 121, 0.9);
-      color: #fff;
-      border: none;
-      font-size: 1.25rem;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(255, 77, 121, 0.4);
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding-top: 10px;
+    /* ==================== MOBILE LAYOUT (Full Screen App Feel) ==================== */
+    @media (max-width: 680px) {
+      .app-shell {
+        width: 100vw;
+        height: 100dvh;
+        border-radius: 0;
+        border: none;
+      }
+      .pages-viewport { padding: 18px 16px; align-items: flex-start; }
+      .photo-card { grid-template-columns: 1fr; text-align: center; gap: 12px; }
+      .photo-card img { height: 220px; }
+      .timeline { grid-template-columns: 1fr; }
+      .env-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .counter-grid { gap: 7px; }
+      .nav-btn { padding: 10px 18px; font-size: 0.88rem; }
     }
   </style>
 </head>
 <body>
 
   <canvas id="confetti-canvas"></canvas>
-  <div class="stars" id="stars"></div>
+  <div class="bg-float" id="bg-float"></div>
 
-  <!-- BACKGROUND MUSIC: Folder mein apna song 'music.mp3' naam se rakhna -->
+  <!-- BACKGROUND SONG: Folder mein 'music.mp3' naam se rakhna -->
   <audio id="bg-music" loop>
     <source src="music.mp3" type="audio/mpeg">
   </audio>
-  <button class="music-btn" id="music-btn" title="Play/Pause Music">🎵</button>
 
-  <!-- ==================== 1. PASSWORD LOCK SCREEN ==================== -->
-  <div id="intro-screen">
-    <div class="gift-pulse">🔒</div>
-    <h1>Birthday Surpirse For My Malkin ji ❤️</h1>
-    <p>Sirf tumhare liye hai yeh. Unlock karne ke liye hamara secret password dalo ✨</p>
-    <input type="password" id="pass-input" class="pass-input" placeholder="Enter Your Password" />
-    <div id="pass-error"></div>
-    <button class="btn-primary" id="start-btn">Unlock Surprise ✨</button>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="page-pill" id="page-pill">Page 1 / 16</div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <button class="music-btn" id="music-btn" title="Play/Pause Song">🎵</button>
+    </div>
+
+    <!-- ALL 16 PAGES -->
+    <div class="pages-viewport" id="viewport">
+
+      <!-- ==================== PAGE 1: PASSWORD LOCK ==================== -->
+      <div class="page active" data-page="1">
+        <div class="bear-scene">
+          <!-- Milk (White Bear) & Mocha (Brown Bear) Cute Animated SVGs -->
+          <svg class="bear-svg" viewBox="0 0 120 120">
+            <circle cx="32" cy="34" r="16" fill="#fff" stroke="#f0c8d8" stroke-width="3"/>
+            <circle cx="88" cy="34" r="16" fill="#fff" stroke="#f0c8d8" stroke-width="3"/>
+            <circle cx="32" cy="34" r="8" fill="#ffc2dc"/>
+            <circle cx="88" cy="34" r="8" fill="#ffc2dc"/>
+            <ellipse cx="60" cy="66" rx="44" ry="38" fill="#fff" stroke="#f0c8d8" stroke-width="3"/>
+            <circle cx="44" cy="62" r="4.5" fill="#4a2c2a"/>
+            <circle cx="76" cy="62" r="4.5" fill="#4a2c2a"/>
+            <ellipse cx="34" cy="70" rx="7" ry="4" fill="#ff9eb5" opacity="0.7"/>
+            <ellipse cx="86" cy="70" rx="7" ry="4" fill="#ff9eb5" opacity="0.7"/>
+            <ellipse cx="60" cy="69" rx="5" ry="3.5" fill="#4a2c2a"/>
+            <path d="M54 75 Q60 81 66 75" fill="none" stroke="#4a2c2a" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span class="bear-heart">💖</span>
+          <svg class="bear-svg delay" viewBox="0 0 120 120">
+            <circle cx="32" cy="34" r="16" fill="#9c6644" stroke="#7f4f24" stroke-width="3"/>
+            <circle cx="88" cy="34" r="16" fill="#9c6644" stroke="#7f4f24" stroke-width="3"/>
+            <circle cx="32" cy="34" r="8" fill="#ddb892"/>
+            <circle cx="88" cy="34" r="8" fill="#ddb892"/>
+            <ellipse cx="60" cy="66" rx="44" ry="38" fill="#9c6644" stroke="#7f4f24" stroke-width="3"/>
+            <ellipse cx="60" cy="73" rx="16" ry="12" fill="#ddb892"/>
+            <circle cx="44" cy="62" r="4.5" fill="#2b1810"/>
+            <circle cx="76" cy="62" r="4.5" fill="#2b1810"/>
+            <ellipse cx="33" cy="70" rx="7" ry="4" fill="#ff85a1" opacity="0.6"/>
+            <ellipse cx="87" cy="70" rx="7" ry="4" fill="#ff85a1" opacity="0.6"/>
+            <ellipse cx="60" cy="68" rx="5" ry="3.5" fill="#2b1810"/>
+            <path d="M54 75 Q60 80 66 75" fill="none" stroke="#2b1810" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="tag">🔒 Secret Birthday Book</div>
+        <h1 class="script-title">Hey [YAHAN USKA NAAM LIKHO] 🎀</h1>
+        <p class="sub">Sirf tumhare liye 16 cute pages ka surprise banaya hai! Unlock karne ke liye hamara secret password dalo ✨</p>
+        <input type="password" id="pass-input" class="pass-input" placeholder="Enter secret password..." />
+        <div id="pass-error"></div>
+        <button class="btn-pink" id="unlock-btn">Unlock Surprise 🎁</button>
+      </div>
+
+      <!-- ==================== PAGE 2: HAPPY BIRTHDAY WELCOME ==================== -->
+      <div class="page" data-page="2">
+        <div class="tag">🎂 Happy Birthday</div>
+        <h1 class="script-title">Happy Birthday, [USKA NAAM]!</h1>
+        <div class="typewriter" id="typewriter"></div>
+        <!-- MAIN PHOTO: Folder mein 'main.jpg' naam se rakhna -->
+        <div class="hero-pic">
+          <img src="main.jpg" alt="Birthday Girl"
+            onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80'" />
+        </div>
+        <p class="sub">[YAHAN 2 LINE BIRTHDAY WISH LIKHO — jaise: Aaj tumhara din hai, aur mere liye duniya ka sabse pyaara din! Neeche Next daba kar poori story dekho 💖]</p>
+      </div>
+
+      <!-- ==================== PAGE 3: LIVE LOVE COUNTER ==================== -->
+      <div class="page" data-page="3">
+        <div class="bear-scene">
+          <span style="font-size: 3rem; animation: bearBounce 1.6s infinite;">🐻‍❄️</span>
+          <span class="bear-heart">💕</span>
+          <span style="font-size: 3rem; animation: bearBounce 1.6s infinite 0.3s;">🐻</span>
+        </div>
+        <div class="tag">⏱️ Humko Kitna Time Ho Gaya</div>
+        <h2>Every Second With You Counts</h2>
+        <p class="sub">[YAHAN LIKHO: Jaise "Jab se tum meri life mein aayi ho, har ek second special ban gaya hai..."]</p>
+        <div class="counter-grid">
+          <div class="c-box"><div class="c-num" id="c-days">0</div><div class="c-lbl">Days</div></div>
+          <div class="c-box"><div class="c-num" id="c-hours">0</div><div class="c-lbl">Hours</div></div>
+          <div class="c-box"><div class="c-num" id="c-mins">0</div><div class="c-lbl">Mins</div></div>
+          <div class="c-box"><div class="c-num" id="c-secs">0</div><div class="c-lbl">Secs</div></div>
+        </div>
+        <p class="sub" style="margin-top: 10px;">...and counting forever! ♾️💖</p>
+      </div>
+
+      <!-- ==================== PAGE 4: VIRTUAL MILK & MOCHA HUGS ==================== -->
+      <div class="page" data-page="4">
+        <div class="tag">🧸 Cute Hugs</div>
+        <h2>Tap The Bears For Birthday Hugs!</h2>
+        <p class="sub">Jitni baar tap karogi, utne naye cute messages aur hearts milenge 🎀</p>
+        <div id="hug-trigger" style="cursor: pointer; display: inline-block; padding: 14px 28px; background: #fff; border: 2px dashed #ff85b3; border-radius: 24px; margin-bottom: 14px;">
+          <div style="font-size: 4rem; animation: bearBounce 1.5s infinite;">🐻‍❄️💖🐻</div>
+          <small style="color: var(--pink-main); font-weight: 700;">Tap here! 👇</small>
+        </div>
+        <div id="hug-msg" style="font-weight: 700; color: var(--pink-dark); font-size: 1.05rem; min-height: 48px;">
+          Tap karo aur apna pehla birthday hug lo! 🤗
+        </div>
+        <div id="hug-count" style="font-size: 0.84rem; color: var(--text-muted); margin-top: 4px;">Hugs collected: 0 💗</div>
+      </div>
+
+      <!-- ==================== PAGE 5: PHOTO 1 + STORY ==================== -->
+      <div class="page" data-page="5">
+        <div class="tag">📸 Memory 1 of 6</div>
+        <div class="photo-card">
+          <img src="pic1.jpg" alt="Photo 1" onerror="this.src='https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=80'">
+          <div>
+            <h3>[PHOTO 1 TITLE]</h3>
+            <p>[YAHAN PHOTO 1 KI STORY LIKHO — yeh photo kab ki hai aur tumhe isme kya sabse zyada cute laga.]</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE 6: PHOTO 2 + STORY ==================== -->
+      <div class="page" data-page="6">
+        <div class="tag">📸 Memory 2 of 6</div>
+        <div class="photo-card">
+          <img src="pic2.jpg" alt="Photo 2" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80'">
+          <div>
+            <h3>[PHOTO 2 TITLE]</h3>
+            <p>[YAHAN PHOTO 2 KI STORY LIKHO — koi sweet ya funny baat is photo ke baare mein.]</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE 7: PHOTO 3 + STORY ==================== -->
+      <div class="page" data-page="7">
+        <div class="tag">📸 Memory 3 of 6</div>
+        <div class="photo-card">
+          <img src="pic3.jpg" alt="Photo 3" onerror="this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=80'">
+          <div>
+            <h3>[PHOTO 3 TITLE]</h3>
+            <p>[YAHAN PHOTO 3 KI STORY LIKHO — uski smile ya look par cute sa compliment.]</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE 8: PHOTO 4 + STORY ==================== -->
+      <div class="page" data-page="8">
+        <div class="tag">📸 Memory 4 of 6</div>
+        <div class="photo-card">
+          <img src="pic4.jpg" alt="Photo 4" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80'">
+          <div>
+            <h3>[PHOTO 4 TITLE]</h3>
+            <p>[YAHAN PHOTO 4 KI STORY LIKHO — is din kya hua tha ya yeh kyun special hai.]</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE 9: PHOTO 5 + STORY ==================== -->
+      <div class="page" data-page="9">
+        <div class="tag">📸 Memory 5 of 6</div>
+        <div class="photo-card">
+          <img src="pic5.jpg" alt="Photo 5" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80'">
+          <div>
+            <h3>[PHOTO 5 TITLE]</h3>
+            <p>[YAHAN PHOTO 5 KI STORY LIKHO — dil ki koi pyaari si baat.]</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE 10: PHOTO 6 + STORY ==================== -->
+      <div class="page" data-page="10">
+        <div class="tag">📸 Memory 6 of 6</div>
+        <div class="photo-card">
+          <img src="pic6.jpg" alt="Photo 6" onerror="this.src='https://images.unsplash.com/photo-1517365830460-955ce3ccd263?auto=format&fit=crop&w=500&q=80'">
+          <div>
+            <h3>[PHOTO 6 TITLE]</h3>
+            <p>[YAHAN PHOTO 6 KI STORY LIKHO — yeh tumhari all-time favorite photo kyun hai.]</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE 11: OUR TIMELINE ==================== -->
+      <div class="page" data-page="11">
+        <div class="tag">🕰️ Chapters of Us</div>
+        <h2>Little Moments I'll Never Forget</h2>
+        <div class="timeline">
+          <div class="t-card">
+            <div class="t-date">[DATE 1]</div>
+            <h4>[MILESTONE 1 - First Talk]</h4>
+            <p>[YAHAN LIKHO: Pehli baat ki memory.]</p>
+          </div>
+          <div class="t-card">
+            <div class="t-date">[DATE 2]</div>
+            <h4>[MILESTONE 2 - Special Day]</h4>
+            <p>[YAHAN LIKHO: Jab realize hua ki woh special hai.]</p>
+          </div>
+          <div class="t-card">
+            <div class="t-date">[DATE 3]</div>
+            <h4>[MILESTONE 3 - Best Memory]</h4>
+            <p>[YAHAN LIKHO: Koi favorite call ya outing.]</p>
+          </div>
+          <div class="t-card">
+            <div class="t-date">Today 🎉</div>
+            <h4>Your Birthday!</h4>
+            <p>[YAHAN LIKHO: Aaj ke din ke liye cute promise.]</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE 12: PLAYFUL QUIZ PART 1 ==================== -->
+      <div class="page" data-page="12">
+        <div class="tag">🎮 Playful Quiz (1/2)</div>
+        <h2>Chalo Ek Cute Test Hojaye! 😜</h2>
+        <div class="quiz-card" data-q="0">
+          <div class="quiz-q">1. [QUESTION 1 - jaise: Hum dono mein sabse zyada gussa kaun karta hai?]</div>
+          <div class="quiz-opts">
+            <button class="q-btn" data-reply="[REPLY 1A - jaise: Haha finally maan liya! Par gusse mein bhi cute lagti ho ❤️]">Main (Birthday Girl) 😇</button>
+            <button class="q-btn" data-reply="[REPLY 1B - jaise: Jhooth mat bolo! Sabko pata hai asli angry bird kaun hai 😂]">Tum (Obviously) 😒</button>
+            <button class="q-btn" data-reply="[REPLY 1C - jaise: Smart answer! 10/10 marks 🎀]">Dono barabar 😅</button>
+          </div>
+          <div class="q-reply"></div>
+        </div>
+
+        <div class="quiz-card" data-q="1">
+          <div class="quiz-q">2. [QUESTION 2 - jaise: Mera sabse favorite time kaunsa hota hai?]</div>
+          <div class="quiz-opts">
+            <button class="q-btn" data-reply="[REPLY 2A - jaise: Sahi pakde! Raat wali baatein best hoti hain 🌙]">Late night talks 🌙</button>
+            <button class="q-btn" data-reply="[REPLY 2B - jaise: Haan, jab tum hans rahi hoti ho 🥰]">Tumhari smile dekhna 😊</button>
+            <button class="q-btn" data-reply="[REPLY 2C - jaise: 100% true! Tumhare saath har pal best hai 💖]">Har second saath ❤️</button>
+          </div>
+          <div class="q-reply"></div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE 13: PLAYFUL QUIZ PART 2 ==================== -->
+      <div class="page" data-page="13">
+        <div class="tag">🎮 Playful Quiz (2/2)</div>
+        <h2>Last 2 Funny Sawaal! 🧸</h2>
+        <div class="quiz-card" data-q="2">
+          <div class="quiz-q">3. [QUESTION 3 - jaise: Tumhara sabse bada superpower kya hai?]</div>
+          <div class="quiz-opts">
+            <button class="q-btn" data-reply="[REPLY 3A - jaise: Sach mein, bina try kiye itni cute kaise lagti ho 😍]">Bina try kiye cute lagna ✨</button>
+            <button class="q-btn" data-reply="[REPLY 3B - jaise: Ek call aur mera poora mood set ho jata hai 💫]">Mera mood 2 sec mein theek karna 💖</button>
+            <button class="q-btn" data-reply="[REPLY 3C - jaise: 100% agree Malkin Ji! 👑]">Dono hi! 👑</button>
+          </div>
+          <div class="q-reply"></div>
+        </div>
+
+        <div class="quiz-card" data-q="3">
+          <div class="quiz-q">4. [QUESTION 4 - jaise: Aaj birthday par kya gift chahiye?]</div>
+          <div class="quiz-opts">
+            <button class="q-btn" data-reply="[REPLY 4A - jaise: Done! Momos, chocolate aur shopping meri taraf se 🍕]">Food & Shopping 🍫</button>
+            <button class="q-btn" data-reply="[REPLY 4B - jaise: Woh toh hamesha sirf tumhara hi hai ❤️]">Tumhara poora time 🥰</button>
+            <button class="q-btn" data-reply="[REPLY 4C - jaise: Deal done! Birthday girl ka hukum sar aankhon par 🫡]">Dono chahiye! 😎</button>
+          </div>
+          <div class="q-reply"></div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE 14: OPEN WHEN ENVELOPES ==================== -->
+      <div class="page" data-page="14">
+        <div class="tag">💌 Secret Envelopes</div>
+        <h2>Open When You Need Me</h2>
+        <p class="sub">Kisi bhi pink envelope par tap karo aur secret message padho ✨</p>
+        <div class="env-grid">
+          <div class="env-card" data-title="Open When You Miss Me ❤️" data-msg="[YAHAN MESSAGE LIKHO: Jab woh tumhe miss kare.]">
+            <span class="ico">💌</span><h4>You Miss Me</h4><small>Tap to open</small>
+          </div>
+          <div class="env-card" data-title="Open When You're Sad 🫂" data-msg="[YAHAN MESSAGE LIKHO: Jab uska mood off ho.]">
+            <span class="ico">🌧️</span><h4>You're Sad</h4><small>Tap to open</small>
+          </div>
+          <div class="env-card" data-title="Open When You're Mad At Me 😅" data-msg="[YAHAN MESSAGE LIKHO: Jab woh tumse gussa ho.]">
+            <span class="ico">😤</span><h4>Mad At Me</h4><small>Tap to open</small>
+          </div>
+          <div class="env-card" data-title="Open When You Can't Sleep 🌙" data-msg="[YAHAN MESSAGE LIKHO: Jab raat ko neend na aaye.]">
+            <span class="ico">🌙</span><h4>Can't Sleep</h4><small>Tap to open</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE 15: BLOW CANDLES (MIC + MANUAL TAP) ==================== -->
+      <div class="page" data-page="15">
+        <div class="tag">🎂 Make a Wish</div>
+        <h2>Blow Out The Candles!</h2>
+        <p class="sub">Aankhein band karke wish maango — **Mic On** karke fuk maaro ya bina mic ke **flames par tap** karke bujha do ✨</p>
+        <div class="cake-wrap">
+          <button class="btn-pink" id="mic-btn" style="padding: 10px 20px; font-size: 0.88rem;">
+            🎤 Automatic Mic On Karo & Fuk Maaro
+          </button>
+          <div class="candles-row">
+            <div class="candle"><div class="flame">🔥</div><div class="stick"></div></div>
+            <div class="candle"><div class="flame">🔥</div><div class="stick"></div></div>
+            <div class="candle"><div class="flame">🔥</div><div class="stick"></div></div>
+          </div>
+          <div class="cake-body"></div>
+          <p id="candle-status" style="font-weight: 700; color: var(--pink-dark); font-size: 0.92rem;">
+            Fuk maaro ya teeno flames par tap karo 🕯️
+          </p>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE 16: FINAL LOVE LETTER ==================== -->
+      <div class="page" data-page="16">
+        <div class="bear-scene" style="margin-bottom: 8px;">
+          <span style="font-size: 2.8rem; animation: bearBounce 1.6s infinite;">🐻‍❄️</span>
+          <span style="font-size: 2.3rem; animation: heartBeat 1.2s infinite;">💐</span>
+          <span style="font-size: 2.8rem; animation: bearBounce 1.6s infinite 0.3s;">🐻</span>
+        </div>
+        <div class="tag">💖 Final Surprise</div>
+        <h2>For My Favorite Person</h2>
+        <div class="letter-box">
+          <strong>My Dearest [USKA NAAM],</strong><br><br>
+          [PARAGRAPH 1: Apne dil ki baat likho — woh tumhari life mein kitni special hai.]<br><br>
+          [PARAGRAPH 2: Uski jo aadatein tumhe sabse zyada pyaari lagti hain.]<br><br>
+          [PARAGRAPH 3: Happy Birthday wish aur hamesha saath rehne ka promise! ❤️]
+          <div class="sign">— Forever Yours, [YAHAN APNA NAAM LIKHO] 🎀</div>
+        </div>
+        <button class="btn-pink" id="replay-btn">🔄 Replay From Page 2</button>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <div class="nav-bar hidden" id="nav-bar">
+      <button class="nav-btn" id="prev-btn">← Back</button>
+      <button class="nav-btn primary" id="next-btn">Next Page →</button>
+    </div>
   </div>
 
-  <main class="container">
-
-    <!-- ==================== 2. HERO SECTION ==================== -->
-    <section>
-      <div class="section-tag">✨ Happy Birthday ✨</div>
-      <h1 class="hero-title">Happy Birthday Muskan Baby!</h1>
-      <div class="typewriter" id="typewriter"></div>
-
-      <!-- MAIN PHOTO: Uski best photo 'main.jpg' naam se folder mein rakhna -->
-      <div class="hero-photo">
-        <img src="main.jpg" alt="Birthday Girl"
-          onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80'" />
-      </div>
-
-      <p class="section-sub" style="margin-bottom: 6px;">[YAHAN LIKHO: Jaise "Hum dono ko saath huye ho gaye hain..."]</p>
-      <div class="counter-grid">
-        <div class="counter-box"><div class="counter-num" id="c-days">0</div><div class="counter-label">Days</div></div>
-        <div class="counter-box"><div class="counter-num" id="c-hours">0</div><div class="counter-label">Hours</div></div>
-        <div class="counter-box"><div class="counter-num" id="c-mins">0</div><div class="counter-label">Mins</div></div>
-        <div class="counter-box"><div class="counter-num" id="c-secs">0</div><div class="counter-label">Secs</div></div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. PHOTO GALLERY (6 PHOTOS) ==================== -->
-    <section>
-      <div class="section-tag">📸 Memories</div>
-      <h2 class="section-title">My Favorite Pictures of You</h2>
-      <p class="section-sub">Har photo par click karke padho ki yeh photo mere liye kyun special hai 👇</p>
-
-      <!-- Folder mein 6 photos rakho: pic1.jpg, pic2.jpg, pic3.jpg, pic4.jpg, pic5.jpg, pic6.jpg -->
-      <div class="gallery-grid">
-        <div class="polaroid"
-          data-title="[PHOTO 1 KA TITLE]"
-          data-story="[YAHAN PHOTO 1 KI STORY LIKHO]">
-          <img src="pic1.jpg" alt="Memory 1" onerror="this.src='https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=80'">
-          <div class="polaroid-caption">[Photo 1 Caption]</div>
-          <div class="polaroid-hint">Tap to read memory ✨</div>
-        </div>
-
-        <div class="polaroid"
-          data-title="[PHOTO 2 KA TITLE]"
-          data-story="[YAHAN PHOTO 2 KI STORY LIKHO]">
-          <img src="pic2.jpg" alt="Memory 2" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80'">
-          <div class="polaroid-caption">[Photo 2 Caption]</div>
-          <div class="polaroid-hint">Tap to read memory ✨</div>
-        </div>
-
-        <div class="polaroid"
-          data-title="[PHOTO 3 KA TITLE]"
-          data-story="[YAHAN PHOTO 3 KI STORY LIKHO]">
-          <img src="pic3.jpg" alt="Memory 3" onerror="this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=80'">
-          <div class="polaroid-caption">[Photo 3 Caption]</div>
-          <div class="polaroid-hint">Tap to read memory ✨</div>
-        </div>
-
-        <div class="polaroid"
-          data-title="[PHOTO 4 KA TITLE]"
-          data-story="[YAHAN PHOTO 4 KI STORY LIKHO]">
-          <img src="pic4.jpg" alt="Memory 4" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80'">
-          <div class="polaroid-caption">[Photo 4 Caption]</div>
-          <div class="polaroid-hint">Tap to read memory ✨</div>
-        </div>
-
-        <div class="polaroid"
-          data-title="[PHOTO 5 KA TITLE]"
-          data-story="[YAHAN PHOTO 5 KI STORY LIKHO]">
-          <img src="pic5.jpg" alt="Memory 5" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80'">
-          <div class="polaroid-caption">[Photo 5 Caption]</div>
-          <div class="polaroid-hint">Tap to read memory ✨</div>
-        </div>
-
-        <div class="polaroid"
-          data-title="[PHOTO 6 KA TITLE]"
-          data-story="[YAHAN PHOTO 6 KI STORY LIKHO]">
-          <img src="pic6.jpg" alt="Memory 6" onerror="this.src='https://images.unsplash.com/photo-1517365830460-955ce3ccd263?auto=format&fit=crop&w=500&q=80'">
-          <div class="polaroid-caption">[Photo 6 Caption]</div>
-          <div class="polaroid-hint">Tap to read memory ✨</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. OUR STORY TIMELINE ==================== -->
-    <section>
-      <div class="section-tag">🕰️ Little Moments</div>
-      <h2 class="section-title">Chapters of Us</h2>
-      <p class="section-sub">Kuch pal jo main kabhi nahi bhool sakta</p>
-
-      <div class="timeline">
-        <div class="t-item">
-          <div class="t-date">[DATE / MONTH LIKHO]</div>
-          <h3>[MILESTONE 1 - jaise: The Day We First Talked]</h3>
-          <p>[YAHAN LIKHO: Pehli baat ki memory.]</p>
-        </div>
-        <div class="t-item">
-          <div class="t-date">[DATE / MONTH LIKHO]</div>
-          <h3>[MILESTONE 2 - jaise: When I Realized You're Special]</h3>
-          <p>[YAHAN LIKHO: Woh moment jab tumhe laga yeh sabse alag hai.]</p>
-        </div>
-        <div class="t-item">
-          <div class="t-date">[DATE / MONTH LIKHO]</div>
-          <h3>[MILESTONE 3 - jaise: My Favorite Memory Together]</h3>
-          <p>[YAHAN LIKHO: Koi memorable outing ya late-night call.]</p>
-        </div>
-        <div class="t-item">
-          <div class="t-date">Today 🎉</div>
-          <h3>Your Birthday!</h3>
-          <p>[YAHAN LIKHO: Aaj ke din ke liye wish.]</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 5. INTERACTIVE MINI-QUIZ ==================== -->
-    <section>
-      <div class="section-tag">🎮 Fun Game</div>
-      <h2 class="section-title">How Well Do You Know Us?</h2>
-      <p class="section-sub">Chalo ek chhota sa test dete hain (bina cheating ke 😜)</p>
-
-      <div class="quiz-box" id="quiz-box">
-        <div class="quiz-progress" id="quiz-progress">Question 1 of 4</div>
-        <div class="quiz-q" id="quiz-q"></div>
-        <div class="quiz-options" id="quiz-options"></div>
-        <div class="quiz-feedback" id="quiz-feedback"></div>
-        <button class="btn-primary quiz-next" id="quiz-next">Next Question →</button>
-      </div>
-    </section>
-
-    <!-- ==================== 6. OPEN WHEN ENVELOPES ==================== -->
-    <section>
-      <div class="section-tag">💌 Secret Envelopes</div>
-      <h2 class="section-title">Open When You Need Me</h2>
-      <p class="section-sub">Kisi bhi envelope par tap karo aur apna secret message padho</p>
-
-      <div class="envelope-grid">
-        <div class="envelope"
-          data-title="Open When You Miss Me ❤️"
-          data-msg=Jab bhi meri yaad aaye, bas aankhein band karke yeh sochna ki main bhi usi waqt tumhare baare mein hi soch raha hounga. Chahe hum kitne bhi busy kyun na hon, ek call ya text door hu main. Jaldi milte hain, tab tak meri taraf se ek tight virtual hug! ❤️>
-          <span class="env-icon">💌</span>
-          <h3>You Miss Me</h3>
-          <span>Tap to open</span>
-        </div>
-
-        <div class="envelope"
-          data-title="Open When You're Sad 🫂"
-          data-msg=Pata nahi aaj kis cheez ne tumhara mood kharab kiya, par ek baat yaad rakhna—tumhe akela feel karne ki bilkul zaroorat nahi hai. Jo bhi baat pareshan kar rahi hai, mujhe call karke sab bol do. Main hamesha tumhari side hu, aur tumhari smile wapas laana meri responsibility hai. Sab theek ho jayega, promise!>
-          <span class="env-icon">🌧️</span>
-          <h3>You're Sad</h3>
-          <span>Tap to open</span>
-        </div>
-
-        <div class="envelope"
-          data-title="Open When You're Angry At Me 😅"
-          data-msg=Okay, pehle toh sorry Malkin Ji! Galti meri hi hogi, main bina argue kiye maan raha hu. Par sach bolu toh gusse mein bhi tum bahut cute lagti ho. Ab thoda sa gussa thanda karo aur mujhe batao ki kaunsi chocolate ya momos khila kar maafi milegi? 🍫🥟>
-          <span class="env-icon">😤</span>
-          <h3>You're Mad At Me</h3>
-          <span>Tap to open</span>
-        </div>
-
-        <div class="envelope"
-          data-title="Open When You Can't Sleep 🌙"
-          data-msg=Raat ko overthinking band karo aur phone side rakhne se pehle yeh yaad rakho ki tumne aaj apna best diya. Gehri saans lo, koi apna favorite soft song chalao, aur aaram se so jao. Agar phir bhi neend na aaye toh mujhe text kar dena—main jaag raha hounga. Goodnight, sweet dreams! 🌙✨>
-          <span class="env-icon">🌙</span>
-          <h3>Can't Sleep</h3>
-          <span>Tap to open</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 7. BLOW CANDLES & FINAL LETTER ==================== -->
-    <section>
-      <div class="section-tag">🎂 The Grand Finale</div>
-      <h2 class="section-title">Make a Wish & Blow the Candles!</h2>
-      <p class="section-sub">Teeno candles par ek-ek karke tap karo — sab bujhne ke baad mera final letter khulega ✨</p>
-
-      <div class="cake-stage">
-        <div class="candles-row" id="candles-row">
-          <div class="candle"><div class="flame">🔥</div><div class="stick"></div></div>
-          <div class="candle"><div class="flame">🔥</div><div class="stick"></div></div>
-          <div class="candle"><div class="flame">🔥</div><div class="stick"></div></div>
-        </div>
-        <div class="cake-base"></div>
-        <p id="candle-status" style="color: var(--gold); font-size: 0.92rem;">Tap all 3 flames to blow them out 🕯️</p>
-
-        <div id="final-letter">
-          <h3 style="color: var(--gold); font-family: 'Playfair Display', serif; margin-bottom: 12px;">
-            My Dearest [USKA NAAM],
-          </h3>
-          <p>
-            [YAHAN APNA LAMBA SA DIL KA LETTER LIKHO — Paragraph 1]
-            <br><br>
-            [Paragraph 2: Uski jo aadatein tumhe sabse zyada pasand hain.]
-            <br><br>
-            [Paragraph 3: Birthday wish aur aage ke liye promise.]
-          </p>
-          <div class="signature">— Forever Yours, [YAHAN APNA NAAM LIKHO] ❤️</div>
-        </div>
-      </div>
-    </section>
-
-    <footer>Made with ❤️ only for [USKA NAAM]</footer>
-  </main>
-
-  <!-- POPUP MODAL -->
-  <div class="modal-overlay" id="modal">
+  <!-- MODAL FOR ENVELOPES -->
+  <div class="modal" id="modal">
     <div class="modal-box">
       <button class="modal-close" id="modal-close">&times;</button>
-      <img class="modal-img" id="modal-img" src="" alt="Memory" />
-      <h3 class="modal-title" id="modal-title"></h3>
-      <p class="modal-text" id="modal-text"></p>
+      <div style="font-size: 2.5rem; margin-bottom: 6px;">🐻‍❄️💌🐻</div>
+      <h3 id="m-title" style="color: var(--pink-main); margin-bottom: 10px;"></h3>
+      <p id="m-text" style="font-size: 0.95rem; line-height: 1.7; color: var(--text-dark);"></p>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // CUSTOMIZE KARNE WALI CHEEZEIN (YAHAN APNA PASSWORD, DATE AUR QUIZ DALO)
+    // YAHAN APNA PASSWORD, DATE AUR MESSAGES SET KARO
     // =========================================================================
+    const SECRET_PASSWORD = "[YAHAN PASSWORD LIKHO]"; // Jaise: "malkinji" ya "14feb"
+    const START_DATE = "2025-03-15T00:00:00";         // YYYY-MM-DD format mein
 
-    // 1. SECRET PASSWORD (Small letters mein likho, jaise "14feb" ya uska nickname)
-    const SECRET_PASSWORD = "1203";
-
-    // 2. LIVE COUNTER DATE (YYYY-MM-DD format mein)
-    const START_DATE = "2025-03-12T00:00:00";
-
-    // 3. HERO TYPEWRITER LINES
     const TYPE_LINES = [
-      "[LINE 1 - jaise: Today is my favorite person's birthday! 🎉]",
-      "[LINE 2 - jaise: Scroll slowly, maine har cheez pyaar se banayi hai ❤️]",
-      "[LINE 3 - jaise: Ready for a 4-minute journey of us? ✨]"
+      "[LINE 1 - jaise: Happy Birthday to my cutest person! 🎀]",
+      "[LINE 2 - jaise: 16 pages of pure love & memories for you 💖]",
+      "[LINE 3 - jaise: Milk & Mocha ki tarah hamesha saath! 🐻‍❄️🐻]"
     ];
 
-    // 4. MINI-QUIZ QUESTIONS
-    const QUIZ_DATA = [
-      {
-        q: "[QUESTION 1 - jaise: Hum dono mein se sabse zyada gussa kaun karta hai?]",
-        options: [
-          { text: "Main (Birthday Girl) 😇", reply: "[REACTION A]" },
-          { text: "Tum (Obviously) 😒", reply: "[REACTION B]" },
-          { text: "Dono barabar hain 😅", reply: "[REACTION C]" }
-        ]
-      },
-      {
-        q: "[QUESTION 2 - jaise: Mera sabse favorite moment tumhare saath kya hai?]",
-        options: [
-          { text: "[Option A]", reply: "[REACTION A]" },
-          { text: "[Option B]", reply: "[REACTION B]" },
-          { text: "[Option C]", reply: "[REACTION C]" }
-        ]
-      },
-      {
-        q: "[QUESTION 3 - jaise: Tumhara sabse bada talent kya hai?]",
-        options: [
-          { text: "Bina try kiye cute lagna ✨", reply: "[REACTION A]" },
-          { text: "Mera mood 2 second mein theek karna 💫", reply: "[REACTION B]" },
-          { text: "Dono hi! 👑", reply: "[REACTION C]" }
-        ]
-      },
-      {
-        q: "[QUESTION 4 - jaise: Aaj birthday par tumhe kya chahiye?]",
-        options: [
-          { text: "Dher saari shopping aur food 🍕", reply: "[REACTION A]" },
-          { text: "Tumhara poora time aur pyaar ❤️", reply: "[REACTION B]" },
-          { text: "Dono chahiye, no compromise 😎", reply: "[REACTION C]" }
-        ]
-      }
+    const HUG_MESSAGES = [
+      "Sending you the warmest Milk & Mocha bear hug! 🐻‍❄️💖🐻",
+      "Tum duniya ki sabse cute insaan ho, yaad rakhna ✨",
+      "Ek aur tight hug! Aaj poora din bas smile karna 🎀",
+      "Jab bhi sad ho, yaad rakhna main hamesha tumhare saath hu 🫂",
+      "Happy Birthday my love! Unlimited hugs unlocked! 💕"
     ];
 
     // =========================================================================
     // ISKE NEECHE TOUCH KARNE KI ZAROORAT NAHI HAI
     // =========================================================================
 
-    // Stars
-    const starsEl = document.getElementById("stars");
-    for (let i = 0; i < 65; i++) {
+    // Floating Hearts & Cute Icons Background
+    const bgFloat = document.getElementById("bg-float");
+    const icons = ["💖", "🎀", "🌸", "💕", "✨", "🧸", "💗"];
+    for (let i = 0; i < 26; i++) {
       const s = document.createElement("div");
-      s.className = "star";
-      s.style.left = Math.random() * 100 + "vw";
-      s.style.top = Math.random() * 100 + "vh";
-      s.style.animationDelay = (Math.random() * 3) + "s";
-      starsEl.appendChild(s);
+      s.className = "floater";
+      s.textContent = icons[i % icons.length];
+      s.style.left = Math.random() * 96 + "vw";
+      s.style.fontSize = (16 + Math.random() * 18) + "px";
+      s.style.animationDuration = (8 + Math.random() * 9) + "s";
+      s.style.animationDelay = (Math.random() * 8) + "s";
+      bgFloat.appendChild(s);
     }
 
-    // Confetti
+    // Confetti Canvas
     const canvas = document.getElementById("confetti-canvas");
     const ctx = canvas.getContext("2d");
     let pieces = [];
@@ -831,16 +920,16 @@
     window.addEventListener("resize", resize);
     resize();
 
-    function burstConfetti(count = 130) {
-      const colors = ["#ff4d79", "#ffd166", "#ff9eb5", "#c77dff", "#4cc9f0", "#ffffff"];
+    function burstConfetti(count = 120) {
+      const colors = ["#ff4d8d", "#ff85b3", "#ffd166", "#ff99c8", "#c77dff", "#ffffff"];
       for (let i = 0; i < count; i++) {
         pieces.push({
           x: Math.random() * canvas.width,
-          y: Math.random() * -canvas.height * 0.3,
+          y: Math.random() * -canvas.height * 0.25,
           w: 6 + Math.random() * 6,
           h: 8 + Math.random() * 8,
           color: colors[Math.floor(Math.random() * colors.length)],
-          vx: (Math.random() - 0.5) * 4,
+          vx: (Math.random() - 0.5) * 4.5,
           vy: 2.5 + Math.random() * 4.5,
           rot: Math.random() * 360,
           vRot: (Math.random() - 0.5) * 10
@@ -863,31 +952,68 @@
     }
     loopConfetti();
 
+    // Page Navigation System (16 Pages)
+    const pages = document.querySelectorAll(".page");
+    const totalPages = pages.length;
+    let currentPage = 1;
+    let unlocked = false;
+
+    const pill = document.getElementById("page-pill");
+    const fill = document.getElementById("progress-fill");
+    const navBar = document.getElementById("nav-bar");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const viewport = document.getElementById("viewport");
+
+    function goToPage(num) {
+      if (num < 2 && unlocked) num = 2;
+      if (num < 1 || num > totalPages) return;
+      pages.forEach(p => p.classList.remove("active"));
+      pages[num - 1].classList.add("active");
+      currentPage = num;
+      viewport.scrollTop = 0;
+
+      pill.textContent = `Page ${currentPage} / ${totalPages}`;
+      fill.style.width = `${(currentPage / totalPages) * 100}%`;
+
+      prevBtn.disabled = currentPage <= 2;
+      nextBtn.style.visibility = currentPage === totalPages ? "hidden" : "visible";
+      nextBtn.textContent = currentPage === totalPages - 1 ? "Open Final Letter 💌" : "Next Page →";
+
+      if (currentPage === 2 || currentPage === 16) burstConfetti(130);
+    }
+
+    prevBtn.addEventListener("click", () => goToPage(currentPage - 1));
+    nextBtn.addEventListener("click", () => goToPage(currentPage + 1));
+    document.getElementById("replay-btn").addEventListener("click", () => goToPage(2));
+
+    // Keyboard Arrows for Computer Users
+    document.addEventListener("keydown", (e) => {
+      if (!unlocked) return;
+      if (e.key === "ArrowRight") goToPage(currentPage + 1);
+      if (e.key === "ArrowLeft" && currentPage > 2) goToPage(currentPage - 1);
+    });
+
     // Password Unlock & Music
-    const intro = document.getElementById("intro-screen");
-    const startBtn = document.getElementById("start-btn");
-    const passInput = document.getElementById("pass-input");
-    const passError = document.getElementById("pass-error");
     const music = document.getElementById("bg-music");
     const musicBtn = document.getElementById("music-btn");
+    const passInput = document.getElementById("pass-input");
+    const passError = document.getElementById("pass-error");
     let playing = false;
 
-    function unlockSite() {
-      const entered = passInput.value.trim().toLowerCase();
-      if (entered === SECRET_PASSWORD.toLowerCase()) {
-        intro.classList.add("hide");
-        burstConfetti(160);
+    function unlock() {
+      if (passInput.value.trim().toLowerCase() === SECRET_PASSWORD.toLowerCase()) {
+        unlocked = true;
+        navBar.classList.remove("hidden");
+        goToPage(2);
         music.play().then(() => { playing = true; musicBtn.textContent = "🔊"; }).catch(() => {});
       } else {
         passError.textContent = "Wrong password! Dobara try karo 😉";
         passInput.value = "";
       }
     }
-
-    startBtn.addEventListener("click", unlockSite);
-    passInput.addEventListener("keypress", (e) => {
-      if (e.key === "Enter") unlockSite();
-    });
+    document.getElementById("unlock-btn").addEventListener("click", unlock);
+    passInput.addEventListener("keypress", (e) => { if (e.key === "Enter") unlock(); });
 
     musicBtn.addEventListener("click", () => {
       if (playing) { music.pause(); playing = false; musicBtn.textContent = "🔇"; }
@@ -901,7 +1027,7 @@
       const txt = TYPE_LINES[lIdx];
       if (!del) {
         typeEl.textContent = txt.slice(0, ++cIdx);
-        if (cIdx === txt.length) { del = true; setTimeout(typeTick, 1900); return; }
+        if (cIdx === txt.length) { del = true; setTimeout(typeTick, 1800); return; }
       } else {
         typeEl.textContent = txt.slice(0, --cIdx);
         if (cIdx === 0) { del = false; lIdx = (lIdx + 1) % TYPE_LINES.length; }
@@ -910,117 +1036,111 @@
     }
     typeTick();
 
-    // Live Counter
+    // Love Counter
     function updateCounter() {
       const diff = Math.max(0, Date.now() - new Date(START_DATE).getTime());
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-      document.getElementById("c-days").textContent = days;
-      document.getElementById("c-hours").textContent = hours;
-      document.getElementById("c-mins").textContent = mins;
-      document.getElementById("c-secs").textContent = secs;
+      document.getElementById("c-days").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("c-hours").textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById("c-mins").textContent = Math.floor((diff / (1000 * 60)) % 60);
+      document.getElementById("c-secs").textContent = Math.floor((diff / 1000) % 60);
     }
     setInterval(updateCounter, 1000);
     updateCounter();
 
-    // Modal Logic
+    // Virtual Hugs
+    let hugs = 0;
+    document.getElementById("hug-trigger").addEventListener("click", () => {
+      document.getElementById("hug-msg").textContent = HUG_MESSAGES[hugs % HUG_MESSAGES.length];
+      hugs++;
+      document.getElementById("hug-count").textContent = `Hugs collected: ${hugs} 💗`;
+      burstConfetti(45);
+    });
+
+    // Playful Quiz Buttons
+    document.querySelectorAll(".quiz-card").forEach(card => {
+      const replyBox = card.querySelector(".q-reply");
+      card.querySelectorAll(".q-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          card.querySelectorAll(".q-btn").forEach(b => b.classList.remove("picked"));
+          btn.classList.add("picked");
+          replyBox.textContent = btn.dataset.reply;
+          replyBox.style.display = "block";
+          burstConfetti(35);
+        });
+      });
+    });
+
+    // Open When Modal
     const modal = document.getElementById("modal");
-    const mImg = document.getElementById("modal-img");
-    const mTitle = document.getElementById("modal-title");
-    const mText = document.getElementById("modal-text");
-
-    function openModal(title, text, imgSrc = null) {
-      mTitle.textContent = title;
-      mText.textContent = text;
-      if (imgSrc) {
-        mImg.src = imgSrc;
-        mImg.style.display = "block";
-      } else {
-        mImg.style.display = "none";
-      }
-      modal.classList.add("show");
-    }
-
+    document.querySelectorAll(".env-card").forEach(env => {
+      env.addEventListener("click", () => {
+        document.getElementById("m-title").textContent = env.dataset.title;
+        document.getElementById("m-text").textContent = env.dataset.msg;
+        modal.classList.add("show");
+      });
+    });
     document.getElementById("modal-close").addEventListener("click", () => modal.classList.remove("show"));
     modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("show"); });
 
-    document.querySelectorAll(".polaroid").forEach((card) => {
-      card.addEventListener("click", () => {
-        const imgEl = card.querySelector("img");
-        openModal(card.dataset.title, card.dataset.story, imgEl.src);
-      });
-    });
-
-    document.querySelectorAll(".envelope").forEach((env) => {
-      env.addEventListener("click", () => {
-        openModal(env.dataset.title, env.dataset.msg);
-      });
-    });
-
-    // Quiz Logic
-    let qIndex = 0;
-    const qProgress = document.getElementById("quiz-progress");
-    const qText = document.getElementById("quiz-q");
-    const qOpts = document.getElementById("quiz-options");
-    const qFeedback = document.getElementById("quiz-feedback");
-    const qNext = document.getElementById("quiz-next");
-
-    function renderQuiz() {
-      const item = QUIZ_DATA[qIndex];
-      qProgress.textContent = `Question ${qIndex + 1} of ${QUIZ_DATA.length}`;
-      qText.textContent = item.q;
-      qOpts.innerHTML = "";
-      qFeedback.style.display = "none";
-      qNext.style.display = "none";
-
-      item.options.forEach((opt) => {
-        const btn = document.createElement("button");
-        btn.className = "quiz-opt";
-        btn.textContent = opt.text;
-        btn.addEventListener("click", () => {
-          qFeedback.textContent = opt.reply;
-          qFeedback.style.display = "block";
-          qNext.style.display = "inline-block";
-          qNext.textContent = qIndex === QUIZ_DATA.length - 1 ? "Finish Quiz 🎉" : "Next Question →";
-        });
-        qOpts.appendChild(btn);
-      });
-    }
-    qNext.addEventListener("click", () => {
-      if (qIndex < QUIZ_DATA.length - 1) {
-        qIndex++;
-        renderQuiz();
-      } else {
-        document.getElementById("quiz-box").innerHTML =
-          `<h3 style="color:var(--gold); margin-bottom:10px;">🎉 You Passed With 100/100!</h3>
-           <p style="color:var(--muted);">Chaahe koi bhi answer deti, tum mere liye hamesha perfect ho ❤️</p>`;
-        burstConfetti(100);
-      }
-    });
-    renderQuiz();
-
-    // Candles Blowing Logic
+    // Mic + Manual Tap Candle Blowing
     let blownCount = 0;
     const candles = document.querySelectorAll(".candle");
     const cStatus = document.getElementById("candle-status");
-    const finalLetter = document.getElementById("final-letter");
+    const micBtn = document.getElementById("mic-btn");
+    let micStream = null;
 
-    candles.forEach((c) => {
-      c.addEventListener("click", () => {
-        if (c.classList.contains("blown")) return;
-        c.classList.add("blown");
-        blownCount++;
-        const left = candles.length - blownCount;
-        if (left > 0) {
-          cStatus.textContent = `${left} candle${left > 1 ? 's' : ''} left... keep tapping! 🕯️`;
-        } else {
-          cStatus.textContent = "🎉 Yay! Wish Made! Happy Birthday My Love ❤️";
-          finalLetter.style.display = "block";
-          burstConfetti(220);
+    function blowCandle(target = null) {
+      const c = target || Array.from(candles).find(x => !x.classList.contains("blown"));
+      if (!c || c.classList.contains("blown")) return;
+      c.classList.add("blown");
+      blownCount++;
+      const left = candles.length - blownCount;
+      if (left > 0) {
+        cStatus.textContent = `${left} candle${left > 1 ? 's' : ''} bachi hai... aur fuk maaro ya tap karo! 💨`;
+      } else {
+        cStatus.textContent = "🎉 Yay! Wish Made! Ab neeche 'Open Final Letter' dabao 💖";
+        micBtn.style.display = "none";
+        burstConfetti(220);
+        if (micStream) micStream.getTracks().forEach(t => t.stop());
+      }
+    }
+
+    // Manual Tap Backup
+    candles.forEach(c => c.addEventListener("click", () => blowCandle(c)));
+
+    // Automatic Mic Blow
+    micBtn.addEventListener("click", async () => {
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const src = audioCtx.createMediaStreamSource(micStream);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        src.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+
+        micBtn.textContent = "🎤 Mic On Hai — Ab Fuk Maaro! 💨";
+        micBtn.disabled = true;
+        cStatus.textContent = "Phone ke mic ke paas zor se fuk maaro! 🕯️";
+
+        let lastTime = 0;
+        function detect() {
+          if (blownCount >= candles.length) return;
+          analyser.getByteFrequencyData(data);
+          let sum = 0;
+          for (let i = 0; i < data.length; i++) sum += data[i];
+          const avg = sum / data.length;
+          const now = Date.now();
+          if (avg > 55 && now - lastTime > 400) {
+            lastTime = now;
+            blowCandle();
+          }
+          requestAnimationFrame(detect);
         }
-      });
+        detect();
+      } catch (e) {
+        cStatus.textContent = "Mic allow nahi hua — koi baat nahi, flames par tap karke bujha do! 🕯️";
+      }
     });
   </script>
 </body>
