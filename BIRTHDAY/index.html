@@ -1,1 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Search se hide rakhne ke liye -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Happy Birthday [YAHAN USKA NAAM LIKHO] ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
+    :root {
+      --bg-dark: #140812;
+      --bg-card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 182, 193, 0.18);
+      --accent: #ff4d79;
+      --accent-soft: #ff9eb5;
+      --gold: #ffd166;
+      --text: #fff5f8;
+      --muted: #d8b4c4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #2c0e24, #140812 60%, #0b040a);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Stars Background */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.5); }
+    }
+
+    /* Password Lock Screen */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #3b0d29, #12050e);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 1000;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #intro-screen.hide { opacity: 0; visibility: hidden; }
+    .gift-pulse {
+      font-size: 70px;
+      margin-bottom: 14px;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    #intro-screen h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.4rem, 7vw, 3.5rem);
+      color: var(--accent-soft);
+      margin-bottom: 10px;
+    }
+    #intro-screen p {
+      color: var(--muted);
+      max-width: 420px;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    .pass-input {
+      padding: 12px 18px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 182, 193, 0.4);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      width: 250px;
+      margin-bottom: 10px;
+    }
+    .pass-input::placeholder { color: rgba(255, 255, 255, 0.55); }
+    #pass-error {
+      color: #ff6b8b;
+      font-size: 0.85rem;
+      min-height: 20px;
+      margin-bottom: 14px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff4d79, #ff758f);
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(255, 77, 121, 0.4);
+      transition: transform 0.2s ease;
+    }
+    .btn-primary:hover { transform: scale(1.05); }
+
+    /* Layout */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 18px 90px;
+    }
+
+    section {
+      margin-bottom: 64px;
+      text-align: center;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.3);
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 5vw, 2.3rem);
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 26px;
+    }
+
+    /* Hero */
+    .hero-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(3rem, 9vw, 4.8rem);
+      background: linear-gradient(to right, #ff9eb5, #ffd166, #ff4d79);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .typewriter {
+      min-height: 28px;
+      color: var(--accent-soft);
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+    .hero-photo {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 26px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #ff4d79, #ffd166, #c77dff);
+      box-shadow: 0 0 40px rgba(255, 77, 121, 0.35);
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #140812;
+    }
+
+    /* Live Counter */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 520px;
+      margin: 22px auto 0;
+    }
+    .counter-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 8px;
+      backdrop-filter: blur(8px);
+    }
+    .counter-num {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .counter-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* Polaroid Photo Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+    .polaroid {
+      background: #fff;
+      color: #2b1220;
+      padding: 12px 12px 22px;
+      border-radius: 8px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .polaroid:nth-child(odd) { transform: rotate(-1.8deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.8deg); }
+    .polaroid:hover { transform: scale(1.04) rotate(0deg); z-index: 5; }
+    .polaroid img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      background: #ffe4ec;
+    }
+    .polaroid-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.35rem;
+      color: #b51749;
+    }
+    .polaroid-hint {
+      font-size: 0.72rem;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      max-width: 650px;
+      margin: 0 auto;
+      text-align: left;
+      border-left: 2px dashed rgba(255, 158, 181, 0.4);
+      padding-left: 24px;
+    }
+    .t-item {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .t-item::before {
+      content: "❤️";
+      position: absolute;
+      left: -36px;
+      top: 18px;
+      font-size: 1rem;
+      background: #140812;
+      padding: 2px;
+    }
+    .t-date {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .t-item h3 { font-size: 1.05rem; margin-bottom: 6px; color: #fff; }
+    .t-item p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* Mini Quiz */
+    .quiz-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 20px;
+    }
+    .quiz-progress {
+      font-size: 0.82rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .quiz-q {
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quiz-opt {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .quiz-opt:hover { background: rgba(255, 77, 121, 0.25); border-color: var(--accent); }
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 209, 102, 0.12);
+      color: var(--gold);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-next {
+      margin-top: 14px;
+      display: none;
+      padding: 10px 24px;
+      font-size: 0.9rem;
+    }
+
+    /* Open When Envelopes */
+    .envelope-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .envelope {
+      background: linear-gradient(145deg, rgba(255, 77, 121, 0.18), rgba(255, 255, 255, 0.04));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 14px;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .envelope:hover { transform: translateY(-6px); border-color: var(--accent); }
+    .env-icon { font-size: 2.3rem; margin-bottom: 8px; display: block; }
+    .envelope h3 { font-size: 0.95rem; color: #fff; margin-bottom: 4px; }
+    .envelope span { font-size: 0.78rem; color: var(--accent-soft); }
+
+    /* Interactive Cake Candles */
+    .cake-stage {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 20px;
+    }
+    .candles-row {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin: 22px 0 10px;
+    }
+    .candle {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+    }
+    .flame {
+      font-size: 2rem;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      animation: flicker 0.6s infinite alternate;
+    }
+    @keyframes flicker {
+      from { transform: scale(1) rotate(-3deg); }
+      to { transform: scale(1.1) rotate(3deg); }
+    }
+    .candle.blown .flame {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.2);
+      animation: none;
+    }
+    .stick {
+      width: 14px;
+      height: 52px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(45deg, #ff4d79, #ff4d79 8px, #fff 8px, #fff 16px);
+    }
+    .cake-base {
+      width: 190px;
+      height: 68px;
+      margin: 0 auto 20px;
+      background: linear-gradient(to bottom, #ff9eb5 20%, #ff4d79 20%);
+      border-radius: 14px 14px 8px 8px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    #final-letter {
+      display: none;
+      margin-top: 26px;
+      padding: 24px;
+      background: rgba(255, 240, 245, 0.08);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      text-align: left;
+      line-height: 1.85;
+      animation: fadeUp 0.8s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .signature {
+      margin-top: 16px;
+      text-align: right;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: var(--gold);
+    }
+
+    /* Popup Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-box {
+      background: #1f0d1b;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      position: relative;
+      animation: fadeUp 0.3s ease;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .modal-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .modal-text {
+      font-size: 0.94rem;
+      line-height: 1.7;
+      color: #fce7ef;
+    }
+
+    /* Music Button */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 500;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 77, 121, 0.9);
+      color: #fff;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 121, 0.4);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+  <div class="stars" id="stars"></div>
+
+  <!-- BACKGROUND MUSIC: Folder mein apna song 'music.mp3' naam se rakhna -->
+  <audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-btn" id="music-btn" title="Play/Pause Music">🎵</button>
+
+  <!-- ==================== 1. PASSWORD LOCK SCREEN ==================== -->
+  <div id="intro-screen">
+    <div class="gift-pulse">🔒</div>
+    <h1>Private Surprise For [YAHAN USKA NAAM LIKHO] ❤️</h1>
+    <p>Sirf tumhare liye hai yeh. Unlock karne ke liye hamara secret password dalo ✨</p>
+    <input type="password" id="pass-input" class="pass-input" placeholder="Enter secret password..." />
+    <div id="pass-error"></div>
+    <button class="btn-primary" id="start-btn">Unlock Surprise ✨</button>
+  </div>
+
+  <main class="container">
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section>
+      <div class="section-tag">✨ Happy Birthday ✨</div>
+      <h1 class="hero-title">Happy Birthday, [USKA NAAM]!</h1>
+      <div class="typewriter" id="typewriter"></div>
+
+      <!-- MAIN PHOTO: Uski best photo 'main.jpg' naam se folder mein rakhna -->
+      <div class="hero-photo">
+        <img src="main.jpg" alt="Birthday Girl"
+          onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80'" />
+      </div>
+
+      <p class="section-sub" style="margin-bottom: 6px;">[YAHAN LIKHO: Jaise "Hum dono ko saath huye ho gaye hain..."]</p>
+      <div class="counter-grid">
+        <div class="counter-box"><div class="counter-num" id="c-days">0</div><div class="counter-label">Days</div></div>
+        <div class="counter-box"><div class="counter-num" id="c-hours">0</div><div class="counter-label">Hours</div></div>
+        <div class="counter-box"><div class="counter-num" id="c-mins">0</div><div class="counter-label">Mins</div></div>
+        <div class="counter-box"><div class="counter-num" id="c-secs">0</div><div class="counter-label">Secs</div></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PHOTO GALLERY (6 PHOTOS) ==================== -->
+    <section>
+      <div class="section-tag">📸 Memories</div>
+      <h2 class="section-title">My Favorite Pictures of You</h2>
+      <p class="section-sub">Har photo par click karke padho ki yeh photo mere liye kyun special hai 👇</p>
+
+      <!-- Folder mein 6 photos rakho: pic1.jpg, pic2.jpg, pic3.jpg, pic4.jpg, pic5.jpg, pic6.jpg -->
+      <div class="gallery-grid">
+        <div class="polaroid"
+          data-title="[PHOTO 1 KA TITLE]"
+          data-story="[YAHAN PHOTO 1 KI STORY LIKHO]">
+          <img src="pic1.jpg" alt="Memory 1" onerror="this.src='https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=80'">
+          <div class="polaroid-caption">[Photo 1 Caption]</div>
+          <div class="polaroid-hint">Tap to read memory ✨</div>
+        </div>
+
+        <div class="polaroid"
+          data-title="[PHOTO 2 KA TITLE]"
+          data-story="[YAHAN PHOTO 2 KI STORY LIKHO]">
+          <img src="pic2.jpg" alt="Memory 2" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80'">
+          <div class="polaroid-caption">[Photo 2 Caption]</div>
+          <div class="polaroid-hint">Tap to read memory ✨</div>
+        </div>
+
+        <div class="polaroid"
+          data-title="[PHOTO 3 KA TITLE]"
+          data-story="[YAHAN PHOTO 3 KI STORY LIKHO]">
+          <img src="pic3.jpg" alt="Memory 3" onerror="this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=80'">
+          <div class="polaroid-caption">[Photo 3 Caption]</div>
+          <div class="polaroid-hint">Tap to read memory ✨</div>
+        </div>
+
+        <div class="polaroid"
+          data-title="[PHOTO 4 KA TITLE]"
+          data-story="[YAHAN PHOTO 4 KI STORY LIKHO]">
+          <img src="pic4.jpg" alt="Memory 4" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80'">
+          <div class="polaroid-caption">[Photo 4 Caption]</div>
+          <div class="polaroid-hint">Tap to read memory ✨</div>
+        </div>
+
+        <div class="polaroid"
+          data-title="[PHOTO 5 KA TITLE]"
+          data-story="[YAHAN PHOTO 5 KI STORY LIKHO]">
+          <img src="pic5.jpg" alt="Memory 5" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80'">
+          <div class="polaroid-caption">[Photo 5 Caption]</div>
+          <div class="polaroid-hint">Tap to read memory ✨</div>
+        </div>
+
+        <div class="polaroid"
+          data-title="[PHOTO 6 KA TITLE]"
+          data-story="[YAHAN PHOTO 6 KI STORY LIKHO]">
+          <img src="pic6.jpg" alt="Memory 6" onerror="this.src='https://images.unsplash.com/photo-1517365830460-955ce3ccd263?auto=format&fit=crop&w=500&q=80'">
+          <div class="polaroid-caption">[Photo 6 Caption]</div>
+          <div class="polaroid-hint">Tap to read memory ✨</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. OUR STORY TIMELINE ==================== -->
+    <section>
+      <div class="section-tag">🕰️ Little Moments</div>
+      <h2 class="section-title">Chapters of Us</h2>
+      <p class="section-sub">Kuch pal jo main kabhi nahi bhool sakta</p>
+
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-date">[DATE / MONTH LIKHO]</div>
+          <h3>[MILESTONE 1 - jaise: The Day We First Talked]</h3>
+          <p>[YAHAN LIKHO: Pehli baat ki memory.]</p>
+        </div>
+        <div class="t-item">
+          <div class="t-date">[DATE / MONTH LIKHO]</div>
+          <h3>[MILESTONE 2 - jaise: When I Realized You're Special]</h3>
+          <p>[YAHAN LIKHO: Woh moment jab tumhe laga yeh sabse alag hai.]</p>
+        </div>
+        <div class="t-item">
+          <div class="t-date">[DATE / MONTH LIKHO]</div>
+          <h3>[MILESTONE 3 - jaise: My Favorite Memory Together]</h3>
+          <p>[YAHAN LIKHO: Koi memorable outing ya late-night call.]</p>
+        </div>
+        <div class="t-item">
+          <div class="t-date">Today 🎉</div>
+          <h3>Your Birthday!</h3>
+          <p>[YAHAN LIKHO: Aaj ke din ke liye wish.]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. INTERACTIVE MINI-QUIZ ==================== -->
+    <section>
+      <div class="section-tag">🎮 Fun Game</div>
+      <h2 class="section-title">How Well Do You Know Us?</h2>
+      <p class="section-sub">Chalo ek chhota sa test dete hain (bina cheating ke 😜)</p>
+
+      <div class="quiz-box" id="quiz-box">
+        <div class="quiz-progress" id="quiz-progress">Question 1 of 4</div>
+        <div class="quiz-q" id="quiz-q"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <button class="btn-primary quiz-next" id="quiz-next">Next Question →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 6. OPEN WHEN ENVELOPES ==================== -->
+    <section>
+      <div class="section-tag">💌 Secret Envelopes</div>
+      <h2 class="section-title">Open When You Need Me</h2>
+      <p class="section-sub">Kisi bhi envelope par tap karo aur apna secret message padho</p>
+
+      <div class="envelope-grid">
+        <div class="envelope"
+          data-title="Open When You Miss Me ❤️"
+          data-msg="[YAHAN MESSAGE LIKHO: Jab woh tumhe miss kare.]">
+          <span class="env-icon">💌</span>
+          <h3>You Miss Me</h3>
+          <span>Tap to open</span>
+        </div>
+
+        <div class="envelope"
+          data-title="Open When You're Sad 🫂"
+          data-msg="[YAHAN MESSAGE LIKHO: Jab uska mood off ho.]">
+          <span class="env-icon">🌧️</span>
+          <h3>You're Sad</h3>
+          <span>Tap to open</span>
+        </div>
+
+        <div class="envelope"
+          data-title="Open When You're Angry At Me 😅"
+          data-msg="[YAHAN MESSAGE LIKHO: Jab woh tumse gussa ho.]">
+          <span class="env-icon">😤</span>
+          <h3>You're Mad At Me</h3>
+          <span>Tap to open</span>
+        </div>
+
+        <div class="envelope"
+          data-title="Open When You Can't Sleep 🌙"
+          data-msg="[YAHAN MESSAGE LIKHO: Jab raat ko neend na aaye.]">
+          <span class="env-icon">🌙</span>
+          <h3>Can't Sleep</h3>
+          <span>Tap to open</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. BLOW CANDLES & FINAL LETTER ==================== -->
+    <section>
+      <div class="section-tag">🎂 The Grand Finale</div>
+      <h2 class="section-title">Make a Wish & Blow the Candles!</h2>
+      <p class="section-sub">Teeno candles par ek-ek karke tap karo — sab bujhne ke baad mera final letter khulega ✨</p>
+
+      <div class="cake-stage">
+        <div class="candles-row" id="candles-row">
+          <div class="candle"><div class="flame">🔥</div><div class="stick"></div></div>
+          <div class="candle"><div class="flame">🔥</div><div class="stick"></div></div>
+          <div class="candle"><div class="flame">🔥</div><div class="stick"></div></div>
+        </div>
+        <div class="cake-base"></div>
+        <p id="candle-status" style="color: var(--gold); font-size: 0.92rem;">Tap all 3 flames to blow them out 🕯️</p>
+
+        <div id="final-letter">
+          <h3 style="color: var(--gold); font-family: 'Playfair Display', serif; margin-bottom: 12px;">
+            My Dearest [USKA NAAM],
+          </h3>
+          <p>
+            [YAHAN APNA LAMBA SA DIL KA LETTER LIKHO — Paragraph 1]
+            <br><br>
+            [Paragraph 2: Uski jo aadatein tumhe sabse zyada pasand hain.]
+            <br><br>
+            [Paragraph 3: Birthday wish aur aage ke liye promise.]
+          </p>
+          <div class="signature">— Forever Yours, [YAHAN APNA NAAM LIKHO] ❤️</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>Made with ❤️ only for [USKA NAAM]</footer>
+  </main>
+
+  <!-- POPUP MODAL -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <img class="modal-img" id="modal-img" src="" alt="Memory" />
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-text" id="modal-text"></p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CUSTOMIZE KARNE WALI CHEEZEIN (YAHAN APNA PASSWORD, DATE AUR QUIZ DALO)
+    // =========================================================================
+
+    // 1. SECRET PASSWORD (Small letters mein likho, jaise "14feb" ya uska nickname)
+    const SECRET_PASSWORD = "[YAHAN PASSWORD LIKHO]";
+
+    // 2. LIVE COUNTER DATE (YYYY-MM-DD format mein)
+    const START_DATE = "2025-03-15T00:00:00";
+
+    // 3. HERO TYPEWRITER LINES
+    const TYPE_LINES = [
+      "[LINE 1 - jaise: Today is my favorite person's birthday! 🎉]",
+      "[LINE 2 - jaise: Scroll slowly, maine har cheez pyaar se banayi hai ❤️]",
+      "[LINE 3 - jaise: Ready for a 4-minute journey of us? ✨]"
+    ];
+
+    // 4. MINI-QUIZ QUESTIONS
+    const QUIZ_DATA = [
+      {
+        q: "[QUESTION 1 - jaise: Hum dono mein se sabse zyada gussa kaun karta hai?]",
+        options: [
+          { text: "Main (Birthday Girl) 😇", reply: "[REACTION A]" },
+          { text: "Tum (Obviously) 😒", reply: "[REACTION B]" },
+          { text: "Dono barabar hain 😅", reply: "[REACTION C]" }
+        ]
+      },
+      {
+        q: "[QUESTION 2 - jaise: Mera sabse favorite moment tumhare saath kya hai?]",
+        options: [
+          { text: "[Option A]", reply: "[REACTION A]" },
+          { text: "[Option B]", reply: "[REACTION B]" },
+          { text: "[Option C]", reply: "[REACTION C]" }
+        ]
+      },
+      {
+        q: "[QUESTION 3 - jaise: Tumhara sabse bada talent kya hai?]",
+        options: [
+          { text: "Bina try kiye cute lagna ✨", reply: "[REACTION A]" },
+          { text: "Mera mood 2 second mein theek karna 💫", reply: "[REACTION B]" },
+          { text: "Dono hi! 👑", reply: "[REACTION C]" }
+        ]
+      },
+      {
+        q: "[QUESTION 4 - jaise: Aaj birthday par tumhe kya chahiye?]",
+        options: [
+          { text: "Dher saari shopping aur food 🍕", reply: "[REACTION A]" },
+          { text: "Tumhara poora time aur pyaar ❤️", reply: "[REACTION B]" },
+          { text: "Dono chahiye, no compromise 😎", reply: "[REACTION C]" }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // ISKE NEECHE TOUCH KARNE KI ZAROORAT NAHI HAI
+    // =========================================================================
+
+    // Stars
+    const starsEl = document.getElementById("stars");
+    for (let i = 0; i < 65; i++) {
+      const s = document.createElement("div");
+      s.className = "star";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.top = Math.random() * 100 + "vh";
+      s.style.animationDelay = (Math.random() * 3) + "s";
+      starsEl.appendChild(s);
+    }
+
+    // Confetti
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let pieces = [];
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function burstConfetti(count = 130) {
+      const colors = ["#ff4d79", "#ffd166", "#ff9eb5", "#c77dff", "#4cc9f0", "#ffffff"];
+      for (let i = 0; i < count; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height * 0.3,
+          w: 6 + Math.random() * 6,
+          h: 8 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10
+        });
+      }
+    }
+    function loopConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach((p, i) => {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vRot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+        if (p.y > canvas.height + 20) pieces.splice(i, 1);
+      });
+      requestAnimationFrame(loopConfetti);
+    }
+    loopConfetti();
+
+    // Password Unlock & Music
+    const intro = document.getElementById("intro-screen");
+    const startBtn = document.getElementById("start-btn");
+    const passInput = document.getElementById("pass-input");
+    const passError = document.getElementById("pass-error");
+    const music = document.getElementById("bg-music");
+    const musicBtn = document.getElementById("music-btn");
+    let playing = false;
+
+    function unlockSite() {
+      const entered = passInput.value.trim().toLowerCase();
+      if (entered === SECRET_PASSWORD.toLowerCase()) {
+        intro.classList.add("hide");
+        burstConfetti(160);
+        music.play().then(() => { playing = true; musicBtn.textContent = "🔊"; }).catch(() => {});
+      } else {
+        passError.textContent = "Wrong password! Dobara try karo 😉";
+        passInput.value = "";
+      }
+    }
+
+    startBtn.addEventListener("click", unlockSite);
+    passInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") unlockSite();
+    });
+
+    musicBtn.addEventListener("click", () => {
+      if (playing) { music.pause(); playing = false; musicBtn.textContent = "🔇"; }
+      else { music.play().then(() => { playing = true; musicBtn.textContent = "🔊"; }).catch(() => {}); }
+    });
+
+    // Typewriter
+    let lIdx = 0, cIdx = 0, del = false;
+    const typeEl = document.getElementById("typewriter");
+    function typeTick() {
+      const txt = TYPE_LINES[lIdx];
+      if (!del) {
+        typeEl.textContent = txt.slice(0, ++cIdx);
+        if (cIdx === txt.length) { del = true; setTimeout(typeTick, 1900); return; }
+      } else {
+        typeEl.textContent = txt.slice(0, --cIdx);
+        if (cIdx === 0) { del = false; lIdx = (lIdx + 1) % TYPE_LINES.length; }
+      }
+      setTimeout(typeTick, del ? 30 : 55);
+    }
+    typeTick();
+
+    // Live Counter
+    function updateCounter() {
+      const diff = Math.max(0, Date.now() - new Date(START_DATE).getTime());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      document.getElementById("c-days").textContent = days;
+      document.getElementById("c-hours").textContent = hours;
+      document.getElementById("c-mins").textContent = mins;
+      document.getElementById("c-secs").textContent = secs;
+    }
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    // Modal Logic
+    const modal = document.getElementById("modal");
+    const mImg = document.getElementById("modal-img");
+    const mTitle = document.getElementById("modal-title");
+    const mText = document.getElementById("modal-text");
+
+    function openModal(title, text, imgSrc = null) {
+      mTitle.textContent = title;
+      mText.textContent = text;
+      if (imgSrc) {
+        mImg.src = imgSrc;
+        mImg.style.display = "block";
+      } else {
+        mImg.style.display = "none";
+      }
+      modal.classList.add("show");
+    }
+
+    document.getElementById("modal-close").addEventListener("click", () => modal.classList.remove("show"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("show"); });
+
+    document.querySelectorAll(".polaroid").forEach((card) => {
+      card.addEventListener("click", () => {
+        const imgEl = card.querySelector("img");
+        openModal(card.dataset.title, card.dataset.story, imgEl.src);
+      });
+    });
+
+    document.querySelectorAll(".envelope").forEach((env) => {
+      env.addEventListener("click", () => {
+        openModal(env.dataset.title, env.dataset.msg);
+      });
+    });
+
+    // Quiz Logic
+    let qIndex = 0;
+    const qProgress = document.getElementById("quiz-progress");
+    const qText = document.getElementById("quiz-q");
+    const qOpts = document.getElementById("quiz-options");
+    const qFeedback = document.getElementById("quiz-feedback");
+    const qNext = document.getElementById("quiz-next");
+
+    function renderQuiz() {
+      const item = QUIZ_DATA[qIndex];
+      qProgress.textContent = `Question ${qIndex + 1} of ${QUIZ_DATA.length}`;
+      qText.textContent = item.q;
+      qOpts.innerHTML = "";
+      qFeedback.style.display = "none";
+      qNext.style.display = "none";
+
+      item.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-opt";
+        btn.textContent = opt.text;
+        btn.addEventListener("click", () => {
+          qFeedback.textContent = opt.reply;
+          qFeedback.style.display = "block";
+          qNext.style.display = "inline-block";
+          qNext.textContent = qIndex === QUIZ_DATA.length - 1 ? "Finish Quiz 🎉" : "Next Question →";
+        });
+        qOpts.appendChild(btn);
+      });
+    }
+    qNext.addEventListener("click", () => {
+      if (qIndex < QUIZ_DATA.length - 1) {
+        qIndex++;
+        renderQuiz();
+      } else {
+        document.getElementById("quiz-box").innerHTML =
+          `<h3 style="color:var(--gold); margin-bottom:10px;">🎉 You Passed With 100/100!</h3>
+           <p style="color:var(--muted);">Chaahe koi bhi answer deti, tum mere liye hamesha perfect ho ❤️</p>`;
+        burstConfetti(100);
+      }
+    });
+    renderQuiz();
+
+    // Candles Blowing Logic
+    let blownCount = 0;
+    const candles = document.querySelectorAll(".candle");
+    const cStatus = document.getElementById("candle-status");
+    const finalLetter = document.getElementById("final-letter");
+
+    candles.forEach((c) => {
+      c.addEventListener("click", () => {
+        if (c.classList.contains("blown")) return;
+        c.classList.add("blown");
+        blownCount++;
+        const left = candles.length - blownCount;
+        if (left > 0) {
+          cStatus.textContent = `${left} candle${left > 1 ? 's' : ''} left... keep tapping! 🕯️`;
+        } else {
+          cStatus.textContent = "🎉 Yay! Wish Made! Happy Birthday My Love ❤️";
+          finalLetter.style.display = "block";
+          burstConfetti(220);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
