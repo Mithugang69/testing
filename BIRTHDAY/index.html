@@ -616,7 +616,7 @@
           <img src="main.jpg" alt="Birthday Girl"
             onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80'" />
         </div>
-        <p class="sub">[YAHAN 2 LINE BIRTHDAY WISH LIKHO — jaise: Aaj tumhara din hai, aur mere liye duniya ka sabse pyaara din! Neeche Next daba kar poori story dekho 💖]</p>
+        <p class="sub"><strong>Aaj tumhara din hai, aur mere liye duniya ka sabse pyaara din! Neeche Next daba kar poori story dekho 💖</strong></p>
       </div>
 
       <!-- ==================== PAGE 3: LIVE LOVE COUNTER ==================== -->
@@ -628,7 +628,7 @@
         </div>
         <div class="tag">⏱️ Humko Kitna Time Ho Gaya</div>
         <h2>Every Second With You Counts</h2>
-        <p class="sub">[YAHAN LIKHO: Jaise "Jab se tum meri life mein aayi ho, har ek second special ban gaya hai..."]</p>
+        <p class="sub"> <strong>Jab se tum meri life mein aayi ho, har ek second special ban gaya hai...</strong></p>
         <div class="counter-grid">
           <div class="c-box"><div class="c-num" id="c-days">0</div><div class="c-lbl">Days</div></div>
           <div class="c-box"><div class="c-num" id="c-hours">0</div><div class="c-lbl">Hours</div></div>
@@ -660,7 +660,7 @@
           <img src="pic1.jpg" alt="Photo 1" onerror="this.src='https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=80'">
           <div>
             <h3>[PHOTO 1 TITLE]</h3>
-            <p>Yeh aapki woh photo jisko dekhkr hmara dil ek dum pighl gya tha mtlb kya hi bole iss photo ke bare meh jitna bole utna km..🫠</p>
+           <p><strong>Yeh aapki woh photo jisko dekhkr <mark style="background: #ffe0ec; color: #d81b60; padding: 2px 8px; border-radius: 8px;">hmara dil ek dum pighl gya tha</mark> mtlb kya hi bole iss photo ke bare meh jitna bole utna km..🫠</strong></p>
           </div>
         </div>
       </div>
@@ -670,9 +670,9 @@
         <div class="tag">📸 Memory 2 of 6</div>
         <div class="photo-card">
           <img src="pic2.jpg" alt="Photo 2" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80'">
-          <div>
-            <h3>[PHOTO 2 TITLE]</h3>
-            <p>Yeh photo dilwali ki ek dum phool jaise lg re aap uss din mn kr rha tbhi aapko bhgkr hug krlu pr khair..❤️‍🩹</p>
+         <div>
+            <h3>Meri Dilwali Phool 🌸✨</h3>
+            <p><strong>Yeh photo dilwali ki <mark style="background: #ffe0ec; color: #d81b60; padding: 2px 8px; border-radius: 8px;">ek dum phool jaise lg re aap</mark> uss din mn kr rha tbhi aapko <mark style="background: #fff0c2; color: #b45309; padding: 2px 8px; border-radius: 8px;">bhgkr hug krlu</mark> pr khair..❤️‍🩹</strong></p>
           </div>
         </div>
       </div>
@@ -720,7 +720,7 @@
           <img src="pic6.jpg" alt="Photo 6" onerror="this.src='https://images.unsplash.com/photo-1517365830460-955ce3ccd263?auto=format&fit=crop&w=500&q=80'">
           <div>
             <h3>[PHOTO 6 TITLE]</h3>
-            <p>Iss photo meh aapke mthe pr woh bindi aur chere pr zulfein aur uss chote til ke kya hi btt kre bhaisahab🤌🫠 hr br yeh photo dekhkr sochte h khi hmari nzar nh lg jue hmari ldki rajkumark ko..✨💌</p>
+            <p><strong>Iss photo meh aapke mthe pr woh bindi aur chere pr zulfein aur uss chote til ke kya hi btt kre bhaisahab🤌🫠 hr br yeh photo dekhkr sochte h khi hmari nzar nh lg jue hmari ldki rajkumark ko..✨💌</strong></p>
           </div>
         </div>
       </div>
@@ -1085,7 +1085,7 @@
     document.querySelectorAll(".env-card").forEach(env => {
       env.addEventListener("click", () => {
         document.getElementById("m-title").textContent = env.dataset.title;
-        document.getElementById("m-text").textContent = env.dataset.msg;
+       document.getElementById("m-text").innerHTML = env.dataset.msg;
         modal.classList.add("show");
       });
     });
