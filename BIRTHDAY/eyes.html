@@ -23,14 +23,18 @@
       left: 14px;
       z-index: 20;
       padding: 8px 16px;
-      background: rgba(255, 77, 109, 0.25);
-      border: 1px solid rgba(255, 143, 163, 0.55);
+      background: rgba(255, 77, 109, 0.28);
+      border: 1px solid rgba(255, 143, 163, 0.65);
       color: #fff0f3;
       text-decoration: none;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
       backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+    .back-btn:hover {
+      background: rgba(255, 77, 109, 0.5);
     }
     canvas {
       max-width: 100vw;
@@ -38,14 +42,15 @@
       width: auto;
       height: auto;
       display: block;
+      box-shadow: 0 0 35px rgba(255, 77, 109, 0.15);
     }
     #hint {
       position: fixed;
       bottom: 16px;
       font-size: 12px;
       opacity: 0.85;
-      background: rgba(0, 0, 0, 0.65);
-      border: 1px solid rgba(255, 143, 163, 0.4);
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 143, 163, 0.45);
       padding: 7px 16px;
       border-radius: 999px;
       pointer-events: none;
@@ -56,21 +61,18 @@
 </head>
 <body>
 
-  <a href="index.html" class="back-btn">← Back</a>
+  <a href="index.html" class="back-btn">← Back to Birthday Page</a>
   <video id="srcVideo" src="VID_20261221_200809_899.mp4" muted loop playsinline crossorigin="anonymous"></video>
   <canvas id="asciiCanvas"></canvas>
-  <div id="hint">Tap anywhere to start / replay ✨</div>
+  <div id="hint">Tap anywhere to start ✨</div>
 
   <script>
-    // --------- VIDEO-STYLE DENSE COLOR ASCII ---------
     const VIDEO = "VID_20261221_200809_899.mp4";
-    const COLS = 210;                   // Bahut dense & sharp (bilkul video jaisa)
-    const FONT_SIZE = 7;                // Chhote crisp characters taaki gaps na dikhein
+    const COLS = 130;                   // Dense characters
+    const FONT_SIZE = 10;               // Crisp size
     const BG = "#030308";
-    const INTRO = 3.2;                  // Smooth draw-in intro
-    const RAMP = " .:-=+*#%@";          // Dark -> Bright
-    const CONTRAST = 1.18;              // Sharp eyes & kajal contrast
-    const SATURATION = 1.25;            // Vibrant skin & bindi colors
+    const INTRO = 3.5;                  // Draw-in effect
+    const RAMP = " .:-=+*#%@";
 
     const video = document.getElementById("srcVideo");
     const canvas = document.getElementById("asciiCanvas");
@@ -80,105 +82,4 @@
     const sampleCanvas = document.createElement("canvas");
     const sampleCtx = sampleCanvas.getContext("2d", { willReadFrequently: true });
 
-    let rows = 0, cw = 0, ch = 0, cssW = 0, cssH = 0, appear = [];
-    let startTime = performance.now();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    function mulberry32(seed) {
-      return function () {
-        let t = (seed += 0x6d2b79f5);
-        t = Math.imul(t ^ (t >>> 15), t | 1);
-        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-    }
-
-    function setupGrid() {
-      const vw = video.videoWidth || 640;
-      const vh = video.videoHeight || 360;
-
-      ctx.font = `bold ${FONT_SIZE}px Consolas, Menlo, "DejaVu Sans Mono", monospace`;
-      cw = ctx.measureText("M").width * 0.92;   // Tight horizontal spacing
-      ch = FONT_SIZE * 0.95;                    // Tight vertical spacing
-
-      rows = Math.max(1, Math.floor((COLS * cw * vh) / (vw * ch)));
-      sampleCanvas.width = COLS;
-      sampleCanvas.height = rows;
-
-      cssW = Math.ceil(COLS * cw);
-      cssH = Math.ceil(rows * ch);
-
-      canvas.width = Math.ceil(cssW * dpr);
-      canvas.height = Math.ceil(cssH * dpr);
-      canvas.style.width = `${cssW}px`;
-      canvas.style.height = `${cssH}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const rng = mulberry32(7);
-      appear = Array.from({ length: rows }, () =>
-        Array.from({ length: COLS }, () => rng())
-      );
-    }
-
-    function clampByte(v) {
-      return v < 0 ? 0 : v > 255 ? 255 : Math.round(v);
-    }
-
-    function render() {
-      if (video.readyState >= 2 && rows > 0) {
-        const t = (performance.now() - startTime) / 1000;
-        const reveal = Math.min(1.0, t / INTRO);
-
-        sampleCtx.drawImage(video, 0, 0, COLS, rows);
-        const img = sampleCtx.getImageData(0, 0, COLS, rows).data;
-
-        ctx.fillStyle = BG;
-        ctx.fillRect(0, 0, cssW, cssH);
-        ctx.font = `bold ${FONT_SIZE}px Consolas, Menlo, "DejaVu Sans Mono", monospace`;
-        ctx.textBaseline = "top";
-
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < COLS; c++) {
-            if (appear[r][c] > reveal) continue;
-
-            const p = (r * COLS + c) * 4;
-            let red = img[p], grn = img[p + 1], blu = img[p + 2];
-
-            // Contrast & Saturation boost (exact video feel)
-            const avg = (red + grn + blu) / 3;
-            red = clampByte(((avg + (red - avg) * SATURATION) - 128) * CONTRAST + 128);
-            grn = clampByte(((avg + (grn - avg) * SATURATION) - 128) * CONTRAST + 128);
-            blu = clampByte(((avg + (blu - avg) * SATURATION) - 128) * CONTRAST + 128);
-
-            const bright = (0.299 * red + 0.587 * grn + 0.114 * blu) / 255;
-            const k = Math.min(RAMP.length - 1, Math.floor(bright * RAMP.length));
-            if (k === 0) continue;
-
-            ctx.fillStyle = `rgb(${red},${grn},${blu})`;
-            ctx.fillText(RAMP[k], c * cw, r * ch);
-          }
-        }
-      }
-      requestAnimationFrame(render);
-    }
-
-    video.src = VIDEO;
-    video.addEventListener("loadedmetadata", () => {
-      setupGrid();
-      video.play().then(() => {
-        startTime = performance.now();
-        hint.style.display = "none";
-      }).catch(() => {});
-      requestAnimationFrame(render);
-    });
-
-    window.addEventListener("click", (e) => {
-      if (e.target.classList.contains("back-btn")) return;
-      startTime = performance.now();
-      video.currentTime = 0;
-      video.play();
-      hint.style.display = "none";
-    });
-  </script>
-</body>
-</html>
+    let rows = 0, cw = 0, ch = 0, cssW = 0, cssH = 0, appear =
